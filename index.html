@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F1E4D1">
+<meta name="theme-color" content="#ece2d2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="오늘 뭐 먹지">
 <title>오늘 뭐 먹지</title>
@@ -11,15 +11,12 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Russo+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;900&display=swap">
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 <style>
-/* Same family as 런퀘스트: bone paper, royal-blue ink, powder-blue panels, coral as the one accent. */
-:root {
-  --bg: #F1E4D1; --bg2: #fbf6ee; --card: #e8dac4; --line: #dccab0; --edge: #d3bf9f; --ink: #162660; --ink-d: #0a1338; --soft: #4b5785; --dim: #8a91ab;
-  --sky: #D0E6FD; --sky-d: #98bde6; --pink: #ef8a62; --hi: #c75a33; --gold: #f3c766; --quest: #e4eefb;
-  --title: "Black Han Sans", "Jua", sans-serif; --fun: "Jua", "Noto Sans KR", "Malgun Gothic", sans-serif; --num: "Russo One", "Jua", sans-serif;
-}
+/* Photo first: oat paper instead of white (white was too bright for the user), brown-black ink, tomato red as the one accent. */
+:root { --bg: #ece2d2; --bg2: #f5eddf; --card: #dfd2bd; --line: #d3c5ae; --edge: #d3c5ae; --ink: #33291f; --ink-d: #000; --soft: #64574a; --dim: #74675a;
+  --sky: #dfd2bd; --pink: #d9432f; --hi: #b03a26; --quest: #dfd2bd; --title: "Gothic A1", "Malgun Gothic", sans-serif; --fun: var(--title); --num: var(--title); }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--fun); }
 body { min-height: 100dvh; }
@@ -30,7 +27,6 @@ svg.art, svg.ico { display: block; width: 100%; height: auto; }
 header { padding: calc(14px + env(safe-area-inset-top)) 0 10px; }
 .logo { font-family: var(--title); font-size: 26px; line-height: 1; }
 .logo b { color: var(--hi); font-weight: 400; }
-.logo small { display: block; font-family: var(--num); font-size: 10px; letter-spacing: 3px; color: var(--dim); margin-top: 5px; }
 
 h2 { font-family: var(--title); font-weight: 400; font-size: 30px; margin: 10px 0 4px; line-height: 1.15; }
 h3 { font-family: var(--title); font-weight: 400; font-size: 21px; margin: 26px 0 10px; }
@@ -44,18 +40,6 @@ h3 { font-family: var(--title); font-weight: 400; font-size: 21px; margin: 26px 
 .btn.ghost:active { box-shadow: 0 1px 0 var(--edge); }
 .back { min-height: 44px; padding: 0 16px 0 10px; border-radius: 14px; background: var(--card); font-size: 17px; box-shadow: 0 4px 0 var(--edge); }
 
-/* home: five boxes */
-.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px 10px; margin-top: 18px; }
-.tile { grid-column: span 2; background: var(--bg2); border: 2px solid var(--line); border-radius: 22px; padding: 16px 6px 12px; text-align: center; box-shadow: 0 5px 0 var(--edge);
-  position: relative; transition: transform .08s, box-shadow .08s; }
-.tile:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--edge); }
-.tile.wide { grid-column: span 3; }
-.tile i { display: block; width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; background: var(--sky); padding: 9px; flex: none; }
-.tile b { display: block; font-family: var(--title); font-weight: 400; font-size: 23px; line-height: 1.15; word-break: keep-all; }
-.tile small { display: block; font-size: 13px; color: var(--soft); margin-top: 4px; }
-.tile small em { font-family: var(--num); font-style: normal; font-size: 12.5px; }
-.tile.now { border: 3px solid var(--ink); background: var(--quest); }
-.tile .badge { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg2); font-size: 12.5px; border-radius: 9px; padding: 2px 10px; white-space: nowrap; }
 .two { display: flex; gap: 10px; margin-top: 24px; }
 .two .btn { font-size: 17px; }
 .pagebar { padding: 0 0 4px; }
@@ -126,11 +110,47 @@ img.photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; obje
 #toast { position: fixed; left: 50%; bottom: calc(40px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; background: var(--ink); color: var(--bg2); border-radius: 14px; padding: 11px 16px; font-size: 15.5px;
   width: max-content; max-width: calc(100% - 40px); text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
 #toast.show { opacity: 1; }
+
+/* ---- photo-first look, on top of the basics above ---- */
+.btn, .btn:active, .btn.ghost, .btn.ghost:active, .back, .bar .heart { box-shadow: none; }
+.btn:active, .sh:active { transform: scale(.98); }
+.drawn { width: 100%; aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.drawn svg { width: 78%; max-width: 260px; }
+.hero { padding: 0; overflow: hidden; }
+button:focus-visible, .menu:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
+
+body { font-weight: 500; }
+.logo { font-weight: 900; font-size: 19px; letter-spacing: -.5px; } .logo b { font-weight: 900; }
+h2 { font-weight: 900; font-size: 32px; letter-spacing: -1.4px; } h3 { font-weight: 900; font-size: 22px; letter-spacing: -.6px; }
+.btn { font-weight: 700; font-size: 17px; border-radius: 14px; } .btn.ghost { font-size: 16px; font-weight: 700; }
+.back { font-weight: 700; font-size: 16px; border-radius: 22px; padding: 0 18px 0 14px; }
+.shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; margin-top: 14px; }
+.sh { text-align: left; } .sh .im { display: block; border-radius: 16px; overflow: hidden; } .sh img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.sh b { display: inline-block; font-weight: 900; font-size: 19px; letter-spacing: -.5px; margin-top: 8px; } .sh small { font-size: 14px; color: var(--soft); margin-left: 6px; }
+.sh.big { grid-column: 1 / -1; position: relative; } .sh.big .im { border-radius: 22px; } .sh.big img { aspect-ratio: 16 / 10; }
+.sh.big .im::after { content: ""; position: absolute; inset: 40% 0 0; border-radius: 0 0 22px 22px; background: linear-gradient(transparent, rgba(20,14,10,.78)); }
+.sh.big .cap { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 14px; color: #f8f0e2; } .sh.big b { font-size: 32px; margin: 0; } .sh.big small { color: #f8f0e2; font-size: 15px; }
+.two { margin-top: 20px; }
+.chip { font-weight: 700; font-size: 15px; border-width: 1.5px; }
+.gridl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; margin-bottom: 20px; }
+.menu { display: block; padding: 0; border: 0; border-radius: 0; margin: 0; }
+.menu .pic, .menu .pic.ph { width: 100%; padding: 0; border-radius: 16px; overflow: hidden; }
+.menu .pic img.photo, .menu .drawn { aspect-ratio: 1 / 1; }
+.menu .txt { padding: 0; } .menu .name { font-weight: 900; font-size: 17px; letter-spacing: -.5px; margin: 9px 0 3px; } .meta { font-size: 14px; } .meta b { font-weight: 700; font-size: 14px; }
+.menu .heart { top: 6px; right: 6px; width: 44px; height: 44px; } .menu .heart svg { width: 34px; height: 34px; padding: 7px; background: #f5eddf; border-radius: 50%; overflow: visible; }
+.heart.on svg { stroke: var(--pink); }
+.bar { background: none; padding-bottom: 8px; margin-bottom: calc(-60px - env(safe-area-inset-top)); } .bar .back, .bar .heart { background: #f5eddf; border-radius: 22px; box-shadow: 0 2px 10px rgba(51,41,31,.28); }
+.hero, .hero.ph { border-radius: 0 0 26px 26px; margin: 0 -16px; }
+.stat { border: 0; background: var(--card); border-radius: 14px; } .stat b { font-weight: 900; } .stat b small { font-weight: 700; }
+.ings { border: 0; border-radius: 0; } .ingrow { padding: 13px 0; border-top: 1px solid var(--line); font-size: 17px; font-weight: 700; } .ingrow .nm small { font-weight: 500; } .ingrow .box { border-width: 2px; border-radius: 50%; border-color: #9c8d7a; } .ingrow.done .box { border-color: var(--ink); }
+.steps li { font-size: 18px; } .steps li i { background: var(--hi); font-weight: 900; }
+.ings, .menu { background: none; }
+.photo, .sh img, .cell img { filter: brightness(.95) saturate(.97); }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><div class="logo">오늘 <b>뭐</b> 먹지<small>PICK A MENU</small></div></header>
+  <header><div class="logo">오늘 <b>뭐</b> 먹지</div></header>
   <main id="view"></main>
 </div>
 <section class="screen" id="detail"><div class="in" id="detail-in"></div></section>
@@ -159,7 +179,7 @@ const checks = {}; // ingredient ticks while cooking; kept only until the app is
 // ---------------- pieces ----------------
 // a real photo when photos/<id>.jpg exists (listed in photos.js), the drawing otherwise
 const hasPhoto = (r) => typeof PHOTOS !== "undefined" && PHOTOS.indexOf(r.id) >= 0;
-const pic = (r) => (hasPhoto(r) ? '<img class="photo" src="photos/' + r.id + '.jpg" alt="" loading="lazy" width="800" height="600">' : ART.dish(r.art));
+const pic = (r) => (hasPhoto(r) ? '<img class="photo" src="photos/' + r.id + '.jpg" alt="" loading="lazy" width="800" height="600">' : '<div class="drawn">' + ART.dish(r.art) + "</div>");
 const meta = (r) => '<div class="meta"><span><b>' + r.time + '</b>분</span> · <span>약 <b>' + r.kcal + '</b>kcal</span> · <span>단백질 약 <b>' + r.protein + "</b>g</span></div>";
 const heartBtn = (r) => '<button class="heart' + (S.favs.includes(r.id) ? " on" : "") + '" data-fav="' + r.id + '" aria-label="찜">' + HEART + "</button>";
 // One line about what's at home; empty until the pantry has been filled in.
@@ -170,18 +190,20 @@ function status(r) {
   return '<span class="status need">살 것: ' + esc(s.need.map((g) => g.name).join(", ")) + "</span>";
 }
 function menuCard(r) {
-  return '<div class="menu" data-open="' + r.id + '" role="button" tabindex="0"><div class="pic' + (hasPhoto(r) ? " ph" : "") + '">' + pic(r) + '</div><div class="txt">' +
-    '<div class="eyebrow">' + esc(nameOf(DATA.KINDS, r.kind) + " · " + nameOf(DATA.INGREDIENTS, r.tags[0])) + '</div><div class="name">' + esc(r.name) + "</div>" + meta(r) + status(r) + "</div>" + heartBtn(r) + "</div>";
+  return '<div class="menu" data-open="' + r.id + '" role="button" tabindex="0"><div class="pic">' + pic(r) + '</div><div class="txt"><div class="name">' + esc(r.name) + '</div><div class="meta"><b>' + r.time + "분</b> · 약 " + r.kcal + "kcal</div>" + status(r) + "</div>" + heartBtn(r) + "</div>";
 }
+function LIST(a) { return '<div class="gridl">' + a.map(menuCard).join("") + "</div>"; }
 const BACKBAR = '<div class="pagebar"><button class="back" data-home>‹ 처음으로</button></div>';
 
 // ---------------- pages ----------------
+// The box for the current mealtime is the big one on top; the other four follow. COVER = the photo each box wears.
+const COVER = { breakfast: "chicken-porridge", lunch: "omurice", dinner: "pork-kimchi-stew", healthy: "salmon-poke", camping: "samgyeopsal" };
 function viewHome() {
-  const now = MENU.mealNow(new Date().getHours());
-  const tile = (m, wide) => '<button class="tile' + (wide ? " wide" : "") + (m.id === now ? " now" : "") + '" data-page="meal:' + m.id + '">' + (m.id === now ? '<span class="badge">지금</span>' : "") +
-    "<i>" + ART.icon(m.id) + "</i><span><b>" + esc(m.name) + "</b><small>메뉴 <em>" + MENU.list(RECIPES, m.id).length + "</em>개</small></span></button>";
-  let h = "<h2>오늘 " + esc(nameOf(DATA.MEALS, now)) + ',<br>뭐 먹을까?</h2><p class="sub">칸을 누르면 어울리는 메뉴가 나와요.</p>';
-  h += '<div class="tiles">' + DATA.MEALS.map((m, i) => tile(m, i >= 3)).join("") + "</div>";
+  const now = MENU.mealNow(new Date().getHours()), n = esc(nameOf(DATA.MEALS, now));
+  const cover = (id) => '<span class="im"><img src="photos/' + COVER[id] + '.jpg" alt=""></span>';
+  const count = (id) => MENU.list(RECIPES, id).length + "개";
+  let h = "<h2>오늘 " + n + ', 뭐 먹을까?</h2><div class="shelf"><button class="sh big" data-page="meal:' + now + '">' + cover(now) + '<span class="cap"><b>' + n + "</b><small>메뉴 " + count(now) + "</small></span></button>" +
+    DATA.MEALS.filter((m) => m.id !== now).map((m) => '<button class="sh" data-page="meal:' + m.id + '">' + cover(m.id) + "<b>" + esc(m.name) + "</b><small>" + count(m.id) + "</small></button>").join("") + "</div>";
   h += '<div class="two"><button class="btn ghost" data-page="favs">찜한 메뉴' + (S.favs.length ? " " + S.favs.length + "개" : "") + '</button><button class="btn ghost" data-page="pantry">우리 집 재료</button></div>';
   if (installEvt) h += '<button class="btn" data-install style="margin-top:18px">홈 화면에 앱으로 설치하기</button>';
   return h + '<p class="foot">칼로리·단백질은 재료 양으로 어림한 추정치예요.</p>';
@@ -192,13 +214,13 @@ function viewMeal(id) {
   let h = BACKBAR + "<h2>" + esc(m.name) + '</h2><p class="sub">' + esc(m.desc) + "</p>";
   h += '<div class="chips scroll">' + chip("all", "전체") + tags.map((t) => chip(t.id, t.name)).join("") + "</div>";
   const p = MENU.pinFavs(MENU.list(RECIPES, id, fTag), S.favs);
-  if (p.favs.length) h += '<div class="label">찜한 메뉴 ' + p.favs.length + "개</div>" + p.favs.map(menuCard).join("");
-  if (p.rest.length) h += '<div class="label">' + (p.favs.length ? "그 밖의 메뉴 " : "메뉴 ") + p.rest.length + "개</div>" + p.rest.map(menuCard).join("");
+  if (p.favs.length) h += '<div class="label">찜한 메뉴 ' + p.favs.length + "개</div>" + LIST(p.favs);
+  if (p.rest.length) h += '<div class="label">' + (p.favs.length ? "그 밖의 메뉴 " : "메뉴 ") + p.rest.length + "개</div>" + LIST(p.rest);
   return h;
 }
 function viewFavs() {
   const list = S.favs.map(byId).filter(Boolean);
-  return BACKBAR + "<h2>찜한 메뉴</h2>" + (list.length ? '<p class="sub">자주 하는 요리를 모아 뒀어요.</p>' + list.map(menuCard).join("")
+  return BACKBAR + "<h2>찜한 메뉴</h2>" + (list.length ? '<p class="sub">자주 하는 요리를 모아 뒀어요.</p>' + LIST(list)
     : '<div class="empty">아직 찜한 메뉴가 없어요.<br>메뉴 오른쪽 위의 하트를 눌러 담아 보세요.</div>');
 }
 function viewPantry() {
@@ -211,7 +233,7 @@ function viewPantry() {
   });
   if (S.have.length) {
     const list = MENU.cookable(RECIPES, S.have, DATA.PANTRY, 4);
-    h += "<h3>지금 재료로 되는 메뉴</h3>" + (list.length ? list.map((x) => menuCard(x.r)).join("") : '<div class="empty">아직 없어요. 재료를 조금 더 체크해 보세요.</div>') +
+    h += "<h3>지금 재료로 되는 메뉴</h3>" + (list.length ? LIST(list.map((x) => x.r)) : '<div class="empty">아직 없어요. 재료를 조금 더 체크해 보세요.</div>') +
       '<button class="btn ghost" data-clearhave style="margin-top:8px">전부 지우기</button>';
   }
   return h;

@@ -108,4 +108,9 @@ test("사진 목록: 있는 요리의 것만, 파일도 실제로 있다", () =>
   const PH = require(path.join(__dirname, "..", "photos.js")), fs = require("fs");
   PH.forEach((id) => { assert(rec(id), "없는 요리의 사진: " + id); assert(fs.existsSync(path.join(__dirname, "..", "photos", id + ".jpg")), "사진 파일 없음: " + id); });
 });
+test("홈 화면 다섯 칸의 대표 사진이 실제로 있다", () => {
+  const fs = require("fs"), root = path.join(__dirname, ".."), html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const cover = new Function("return " + html.match(/const COVER = (\{.*?\});/)[1])();
+  D.MEALS.forEach((m) => { assert(rec(cover[m.id]).meals.includes(m.id), m.name); assert(fs.existsSync(path.join(root, "photos", cover[m.id] + ".jpg")), m.name); });
+});
 console.log("\n" + n + "개 시험 통과 · 요리 " + R.length + "개");

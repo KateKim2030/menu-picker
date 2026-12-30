@@ -1,8 +1,8 @@
-// Food drawings — flat fills with royal-blue outlines, built from a few parts so every dish gets its own picture
+// Food drawings — flat fills with dark-brown outlines, built from a few parts so every dish gets its own picture
 // without a photo: a vessel (pan / plate / bowl), small pieces scattered on it (T), and optional big centre pieces (BIG).
 (function (root) {
   "use strict";
-  const K = { ink: "#162660", soft: "#4b5785", paper: "#fbf6ee", sky: "#D0E6FD", line: "#dccab0", gold: "#f3c766", goldD: "#c99c3c",
+  const K = { ink: "#33291f", soft: "#4b5785", paper: "#fbf6ee", sky: "#D0E6FD", line: "#dccab0", gold: "#f3c766", goldD: "#c99c3c",
     coral: "#ef8a62", green: "#a9d18e", greenL: "#d3e8c0", greenD: "#7fb86a", toast: "#f3d08a" };
   const ST = ' stroke="' + K.ink + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
   const ROT = [-18, 22, 8, -40, 35, -8, 50, -28, 14, -55, 30];
