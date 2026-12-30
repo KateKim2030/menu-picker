@@ -101,6 +101,24 @@ test("저장: 되돌려 읽기, 없어진 요리·이상한 값은 버림", () =
   mem.v[M.KEY] = "{broken";
   assert.deepStrictEqual(M.load(mem, D), M.fresh());
 });
+test("내 레시피: 적은 글을 재료·양·순서로 나누기", () => {
+  assert.deepStrictEqual(M.parseIng("두부 반 모"), { name: "두부", amount: "반 모" });
+  assert.deepStrictEqual(M.parseIng("다진 마늘 1큰술"), { name: "다진 마늘", amount: "1큰술" });
+  assert.deepStrictEqual(M.parseIng("돼지고기 앞다리 300g (찌개용)"), { name: "돼지고기 앞다리", amount: "300g (찌개용)" });
+  assert.deepStrictEqual(M.parseIng("소금"), { name: "소금", amount: "" });
+  R.forEach((r) => M.lines(M.ingText(r.ingredients)).forEach((l) => { const g = M.parseIng(l); assert.strictEqual((g.name + " " + g.amount).trim(), l.replace(/\s+/g, " ")); }));
+  assert.deepStrictEqual(M.stepsOf("1. 끓여요\n\n 2) 먹어요 \n3분 더 끓여요"), ["끓여요", "먹어요", "3분 더 끓여요"]);
+  assert.deepStrictEqual(M.guessTags([{ name: "돼지고기" }, { name: "김치" }]), ["meat", "kimchi"]);
+});
+test("내 레시피: 이상한 값은 거르고, 찜은 지워지지 않는다", () => {
+  const good = { id: "my-a1", name: " 우리집 찌개 ", meals: ["dinner", "x", "dinner"], time: "20", ingredients: [{ name: "두부", amount: "반 모" }, {}, null], steps: ["끓여요", ""], photo: "data:image/jpeg;base64,AAAA" };
+  const c = M.cleanMine(good, D);
+  assert.deepStrictEqual([c.name, c.meals, c.time, c.ingredients.length, c.steps, c.tags, c.photo], ["우리집 찌개", ["dinner"], 20, 1, ["끓여요"], ["tofu"], good.photo]);
+  assert.deepStrictEqual(M.cleanMine(c, D), c);
+  [null, {}, { id: "egg-soup", name: "x" }, { id: "my-1", name: " " }, { id: 'my-"><b>', name: "x" }].forEach((x) => assert.strictEqual(M.cleanMine(x, D), null));
+  ["javascript:alert(1)", 'data:image/png;base64,A" onerror="x', "https://a.b/c.jpg"].forEach((p) => assert.strictEqual(M.cleanMine(Object.assign({}, good, { photo: p }), D).photo, ""));
+  assert.deepStrictEqual(M.clean({ favs: ["my-a1", "gone", "egg-soup"], have: [] }, D).favs, ["my-a1", "egg-soup"]);
+});
 test("지금 끼니", () => {
   assert.deepStrictEqual([7, 12, 19].map(M.mealNow), ["breakfast", "lunch", "dinner"]);
 });

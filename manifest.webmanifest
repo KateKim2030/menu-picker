@@ -1,6 +1,6 @@
 {
-  "name": "오늘 뭐 먹지",
-  "short_name": "오늘 뭐 먹지",
+  "name": "경가 레시피",
+  "short_name": "경가 레시피",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

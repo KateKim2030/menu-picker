@@ -74,13 +74,39 @@
       .slice(0, max || 4);
   }
 
+  // ---------- the user's own recipes ----------
+  const MINE_ID = /^my-[a-z0-9]+$/;
+  const lines = (text) => String(text || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  // "김치 150g" -> name + amount. The amount starts at the first word that has a digit or is a loose measure.
+  function parseIng(line) {
+    const w = line.split(/\s+/), at = w.findIndex((x, i) => i > 0 && (/^[(약]?\d/.test(x) || /^(반|한|두|세|네|조금|약간|적당히|적당량|넉넉히)$/.test(x) || /^반(개|컵|모|봉|공기|큰술|작은술|마리|줌|대|포기)/.test(x)));
+    return at < 0 ? { name: line, amount: "" } : { name: w.slice(0, at).join(" "), amount: w.slice(at).join(" ") };
+  }
+  const ingText = (list) => list.map((g) => (g.name + " " + (g.amount || "")).trim()).join("\n");
+  const stepsOf = (text) => lines(text).map((x) => x.replace(/^\d{1,2}[.)]\s*/, "")).filter(Boolean); // drops "1." the user may have typed
+  const TAGS = { meat: /고기|닭|삼겹|목살|갈비|등심|안심|햄|스팸|소시지|베이컨|차돌/, seafood: /새우|오징어|참치|연어|고등어|조개|바지락|어묵|생선|낙지|문어|해물|북어|게살/,
+    noodle: /국수|소면|면$|면사리|파스타|스파게티|떡/, rice: /^(찬)?밥$|쌀$/, kimchi: /김치/, tofu: /두부/, egg: /계란|달걀/, cabbage: /양배추/, mushroom: /버섯/ };
+  const guessTags = (ings) => Object.keys(TAGS).filter((t) => ings.some((g) => TAGS[t].test(g.name)));
+  // Makes one stored/imported recipe safe to show, or returns null when it isn't usable.
+  function cleanMine(x, data) {
+    if (!x || typeof x !== "object" || !MINE_ID.test(x.id)) return null;
+    const str = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : ""), arr = (v) => (Array.isArray(v) ? v : []);
+    const name = str(x.name, 60); if (!name) return null;
+    const ok = data.MEALS.map((m) => m.id), meals = arr(x.meals).filter((m, i, a) => ok.indexOf(m) >= 0 && a.indexOf(m) === i);
+    const ingredients = arr(x.ingredients).map((g) => ({ name: str(g && g.name, 80), amount: str(g && g.amount, 80) })).filter((g) => g.name);
+    const time = Math.round(+x.time), photo = typeof x.photo === "string" && /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|photos\/[a-z0-9-]+\.jpg)$/.test(x.photo) ? x.photo : "";
+    return { id: x.id, mine: true, name: name, meals: meals, tags: guessTags(ingredients), time: time > 0 && time < 1000 ? time : 0, ingredients: ingredients,
+      steps: arr(x.steps).map((s) => str(s, 1000)).filter(Boolean), tip: str(x.tip, 2000), photo: photo, at: +x.at || 0 };
+  }
+
   // ---------- saved state ----------
   const fresh = () => ({ favs: [], have: [] });
   function clean(raw, data) {
     const s = fresh(), ids = data.RECIPES.map((r) => r.id), items = data.PANTRY.map((p) => p.id);
+    const mine = (Array.isArray(raw && raw.favs) ? raw.favs : []).filter((x) => MINE_ID.test(x)); // own recipes load later, so their ids can't be checked here
     const uniq = (v, ok) => (Array.isArray(v) ? v.filter((x, i) => ok.indexOf(x) >= 0 && v.indexOf(x) === i) : []);
     if (raw && typeof raw === "object") {
-      s.favs = uniq(raw.favs, ids); s.have = uniq(raw.have, items);
+      s.favs = uniq(raw.favs, ids.concat(mine)); s.have = uniq(raw.have, items);
     }
     return s;
   }
@@ -90,7 +116,8 @@
   const mealNow = (hour) => (hour < 10 ? "breakfast" : hour < 15 ? "lunch" : "dinner");
 
   const API = { KEY: KEY, validate: validate, list: list, tagsIn: tagsIn, pinFavs: pinFavs, toggle: toggle,
-    itemOf: itemOf, split: split, cookable: cookable, fresh: fresh, clean: clean, load: load, save: save, mealNow: mealNow };
+    itemOf: itemOf, split: split, cookable: cookable, fresh: fresh, clean: clean, load: load, save: save, mealNow: mealNow,
+    parseIng: parseIng, ingText: ingText, lines: lines, stepsOf: stepsOf, guessTags: guessTags, cleanMine: cleanMine };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.MENU = API;
 })(typeof self !== "undefined" ? self : this);
