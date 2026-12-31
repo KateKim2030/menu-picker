@@ -91,18 +91,6 @@ img.photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; obje
 .stat b small { font-family: var(--fun); font-size: 13px; }
 .note { font-size: 13px; color: var(--dim); margin: 0 0 16px; line-height: 1.45; }
 .ings { background: var(--bg2); border: 2px solid var(--line); border-radius: 20px; overflow: hidden; }
-.ingrow { display: flex; width: 100%; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; font-size: 18px; border-top: 2px solid var(--line); }
-.ingrow:first-child { border-top: 0; }
-.ingrow .box { width: 28px; height: 28px; border-radius: 9px; border: 2.5px solid var(--ink); flex: none; background: var(--bg2); }
-.ingrow .nm { flex: 1; min-width: 0; line-height: 1.3; }
-.ingrow .nm small { display: block; font-size: 14px; color: var(--soft); margin-top: 1px; }
-.ingrow .tag { font-size: 12.5px; border-radius: 8px; padding: 3px 7px; flex: none; background: var(--quest); }
-.ingrow .tag.no { background: #fbe3d6; color: var(--hi); }
-.ingrow .tag.opt { background: var(--card); color: var(--soft); }
-.ingrow.done .box { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3.2 3L14 5.5' fill='none' stroke='%23fbf6ee' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat; }
-.ingrow.done .nm { color: var(--dim); text-decoration: line-through; }
-.h3row { display: flex; align-items: baseline; justify-content: space-between; }
-.h3row span { font-family: var(--num); font-size: 14px; color: var(--soft); }
 .steps { list-style: none; margin: 0; padding: 0; }
 .steps li { display: flex; gap: 12px; margin-bottom: 16px; font-size: 20px; line-height: 1.5; word-break: keep-all; }
 .steps li i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--bg2); font-family: var(--num); font-style: normal; font-size: 16px; display: grid; place-items: center; margin-top: -1px; }
@@ -143,7 +131,12 @@ h2 { font-weight: 900; font-size: 32px; letter-spacing: -1.4px; } h3 { font-weig
 .bar { background: none; padding-bottom: 8px; margin-bottom: calc(-60px - env(safe-area-inset-top)); } .bar .back, .bar .heart { background: #f5eddf; border-radius: 22px; box-shadow: 0 2px 10px rgba(51,41,31,.28); }
 .hero, .hero.ph { border-radius: 0 0 26px 26px; margin: 0 -16px; }
 .stat { border: 0; background: var(--card); border-radius: 14px; } .stat b { font-weight: 900; } .stat b small { font-weight: 700; }
-.ings { border: 0; border-radius: 0; } .ingrow { padding: 13px 0; border-top: 1px solid var(--line); font-size: 17px; font-weight: 700; } .ingrow .nm small { font-weight: 500; } .ingrow .box { border-width: 2px; border-radius: 50%; border-color: #9c8d7a; } .ingrow.done .box { border-color: var(--ink); }
+.ings { border: 0; border-radius: 0; background: none; overflow: visible; font-size: 18px; line-height: 1.75; word-break: keep-all; margin: 0 0 8px; overflow-wrap: anywhere; } .ings b { font-weight: 700; } .ings .no { color: var(--hi); }
+.sauce { border: 3px solid #b03a26; border-radius: 16px; background: var(--bg2); padding: 14px 16px 10px; margin: 0 0 22px; }
+.sauce h4 { margin: 0 0 6px; font-size: 20px; font-weight: 900; color: var(--hi); }
+.sauce div { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 18px; line-height: 1.35; }
+.sauce div b { flex: none; max-width: 45%; font-weight: 700; } .sauce div span { text-align: right; font-weight: 700; } .sauce div small { display: block; font-size: 14px; font-weight: 500; color: var(--soft); }
+.sauce p { margin: 6px 0 4px; font-size: 15px; line-height: 1.5; color: var(--soft); }
 .steps li { font-size: 18px; } .steps li i { background: var(--hi); font-weight: 900; }
 .ings, .menu { background: none; }
 .photo, .sh img, .cell img { filter: brightness(.95) saturate(.97); }
@@ -158,7 +151,7 @@ header { display: flex; align-items: center; justify-content: space-between; }
 #edit [data-saveform] { margin-top: 26px; }
 .fphoto { margin-top: 12px; } .fphoto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; } .fphoto .two { margin-top: 10px; }
 .addphoto { width: 100%; height: 150px; border-radius: 18px; border: 2px dashed #b3a288; background: var(--bg2); color: var(--soft); font-weight: 700; font-size: 17px; }
-.tip, .steps li span { white-space: pre-line; overflow-wrap: anywhere; } .menu .name, #detail h2, .ingrow .nm { overflow-wrap: anywhere; }
+.tip, .steps li span { white-space: pre-line; overflow-wrap: anywhere; } .menu .name, #detail h2 { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -191,7 +184,6 @@ const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.
 
 let page = "home", fTag = "all"; // page: "home" | "meal:<id>" | "mine" | "favs" | "pantry"
 let openId = null;
-const checks = {}; // ingredient ticks while cooking; kept only until the app is closed
 
 // ---------------- pieces ----------------
 // a real photo when photos/<id>.jpg exists (listed in photos.js), the drawing otherwise
@@ -264,9 +256,9 @@ function go(p) { page = p; fTag = "all"; render(); scrollTo(0, 0); if (p !== "ho
 // ---------------- recipe screen ----------------
 function renderDetail() {
   const r = byId(openId); if (!r) return;
-  const sp = MENU.split(r, S.have, DATA.PANTRY), ck = checks[r.id] || (checks[r.id] = {});
-  const tag = (g) => !S.have.length ? "" : sp.have.includes(g) ? '<span class="tag">있음</span>' : sp.need.includes(g) ? '<span class="tag no">없음</span>' : sp.opt.includes(g) ? '<span class="tag opt">없어도 돼요</span>' : "";
-  const done = r.ingredients.filter((_, i) => ck[i]).length;
+  const sp = MENU.split(r, S.have, DATA.PANTRY), no = (g) => S.have.length > 0 && sp.need.includes(g);
+  const main = r.ingredients.filter((g) => !g.sauce), sauce = r.ingredients.filter((g) => g.sauce);
+  const amt = (t) => esc(t).replace(/^(.+?) (\(.*\))$/, "$1<small>$2</small>"); // "2숟갈 (볶을 때 조금 더)": the aside goes on its own small line
   let h = '<div class="bar"><button class="back" data-back>‹ 뒤로</button>' + heartBtn(r) + "</div>";
   h += '<div class="hero' + (r.photo || hasPhoto(r) ? " ph" : "") + '">' + pic(r) + "</div>";
   h += '<div class="eyebrow" style="margin-top:14px">' + esc([r.mine ? "내 레시피" : nameOf(DATA.KINDS, r.kind)].concat(r.tags.map((t) => nameOf(DATA.INGREDIENTS, t))).join(" · ")) + '</div><h2 style="margin-top:2px">' + esc(r.name) + "</h2>";
@@ -274,9 +266,11 @@ function renderDetail() {
   else h += '<div class="stats"><div class="stat">조리 시간<b>' + r.time + '<small>분</small></b></div><div class="stat">칼로리<b><small>약 </small>' + r.kcal + '</b></div><div class="stat">단백질<b><small>약 </small>' + r.protein + "<small>g</small></b></div></div>";
   if (!r.mine) h += '<p class="note">' + (r.serves > 1 ? "재료는 약 " + r.serves + "인분이에요. 칼로리·단백질은 1인분으로" : "1인분 기준이에요. 칼로리·단백질은") + ' 재료 양으로 어림한 추정치이고 공식 수치가 아니에요.</p>';
   if (r.video) h += '<a class="btn ghost" style="margin:14px 0 24px" href="https://www.youtube.com/watch?v=' + esc(r.video) + '" target="_blank" rel="noopener">' + esc(r.by ? r.by + " 유튜브 영상 보기" : "유튜브 영상 보기") + "</a>";
-  if (r.ingredients.length) h += '<div class="h3row"><h3 style="margin-top:8px">재료</h3><span>' + done + " / " + r.ingredients.length + '</span></div><div class="ings">' + r.ingredients.map((g, i) =>
-    '<button class="ingrow' + (ck[i] ? " done" : "") + '" data-check="' + i + '"><span class="box"></span><span class="nm">' + esc(g.name) + (g.amount ? "<small>" + esc(g.amount) + "</small>" : "") + "</span>" + tag(g) + "</button>").join("") + "</div>";
-  if (r.steps.length) h += '<h3>만드는 순서</h3><ol class="steps">' + r.steps.map((s, i) => "<li><i>" + (i + 1) + "</i><span>" + esc(s) + "</span></li>").join("") + "</ol>";
+  if (main.length) h += '<h3 style="margin-top:8px">재료</h3><p class="ings">' + main.map((g) => "<span" + (no(g) ? ' class="no"' : "") + "><b>" + esc(g.name) + "</b>" + (g.amount ? " " + esc(g.amount) : "") + "</span>").join(", ") + "</p>" +
+    (main.some(no) ? '<p class="note">빨간 글씨는 우리 집 재료에 없는 것이에요.</p>' : "");
+  if (r.steps.length || sauce.length) h += "<h3>만드는 순서</h3>";
+  if (sauce.length) h += '<div class="sauce"><h4>' + esc(r.sauceName) + "</h4>" + sauce.map((g) => "<div><b>" + esc(g.name) + "</b><span>" + amt(g.amount) + "</span></div>").join("") + (r.sauceNote ? "<p>" + esc(r.sauceNote) + "</p>" : "") + "</div>";
+  if (r.steps.length) h += '<ol class="steps">' + r.steps.map((s, i) => "<li><i>" + (i + 1) + "</i><span>" + esc(s) + "</span></li>").join("") + "</ol>";
   if (r.tip) h += '<div class="tip"><b>' + (r.mine ? "메모" : "한 줄 팁") + "</b>" + esc(r.tip) + "</div>";
   if (r.delivery) h += '<button class="btn ghost" data-copy="' + esc(r.delivery) + '" style="margin-bottom:14px">배달로 먹을래요 · 검색어 복사</button>';
   h += r.mine ? '<div class="two" style="margin:0 0 14px"><button class="btn ghost" data-edit>수정</button><button class="btn ghost" data-del>지우기</button></div>'
@@ -305,16 +299,17 @@ function viewMine() {
 }
 
 let F = null; // the recipe being written: { id, photo, meals, was }
-const formText = () => JSON.stringify([F.photo, F.meals, ...["name", "time", "ings", "steps", "tip"].map((k) => $("f-" + k).value)]);
+const formText = () => JSON.stringify([F.photo, F.meals, ...["name", "time", "ings", "sauce", "steps", "tip"].map((k) => $("f-" + k).value)]);
 function openForm(r, copy) {
-  F = { id: r && !copy ? r.id : null, video: r ? r.video : "", by: r ? r.by : "", photo: r ? (r.mine ? r.photo : hasPhoto(r) ? "photos/" + r.id + ".jpg" : "") : "", meals: r ? r.meals.slice() : page.startsWith("meal:") ? [page.slice(5)] : [] };
+  F = { id: r && !copy ? r.id : null, video: r ? r.video : "", by: r ? r.by : "", sauceName: r ? r.sauceName : "", sauceNote: r ? r.sauceNote : "", photo: r ? (r.mine ? r.photo : hasPhoto(r) ? "photos/" + r.id + ".jpg" : "") : "", meals: r ? r.meals.slice() : page.startsWith("meal:") ? [page.slice(5)] : [] };
   const v = (x) => esc(x || "");
   $("edit-in").innerHTML = '<div class="bar"><button class="back" data-closeform>‹ 취소</button></div><h2>' + (F.id ? "레시피 수정" : "레시피 추가") + "</h2>" +
     '<div class="fphoto" id="f-photo"></div><input type="file" id="f-file" accept="image/*" hidden>' +
     '<label for="f-name">요리 이름</label><input id="f-name" maxlength="60" autocomplete="off" placeholder="예: 엄마표 된장찌개" value="' + v(r && r.name) + '">' +
     '<div class="flabel">어느 칸에 넣을까요?</div><div class="chips">' + DATA.MEALS.map((m) => '<button class="chip' + (F.meals.includes(m.id) ? " on" : "") + '" data-fm="' + m.id + '" aria-pressed="' + F.meals.includes(m.id) + '">' + esc(m.name) + "</button>").join("") + "</div>" +
     '<label for="f-time">조리 시간 (분, 몰라도 돼요)</label><input id="f-time" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="20" value="' + v(r && r.time ? String(r.time) : "") + '">' +
-    '<label for="f-ings">재료 <small>한 줄에 하나씩</small></label><textarea id="f-ings" rows="6" placeholder="두부 반 모&#10;된장 1큰술&#10;대파 조금">' + v(r && MENU.ingText(r.ingredients)) + "</textarea>" +
+    '<label for="f-ings">재료 <small>한 줄에 하나씩</small></label><textarea id="f-ings" rows="6" placeholder="두부 반 모&#10;된장 1큰술&#10;대파 조금">' + v(r && MENU.ingText(r.ingredients.filter((g) => !g.sauce))) + "</textarea>" +
+    '<label for="f-sauce">양념장 <small>한 줄에 하나씩, 없으면 비워 두세요</small></label><textarea id="f-sauce" rows="5" placeholder="간장 2숟갈&#10;고추장 1숟갈&#10;다진 마늘 1숟갈">' + v(r && MENU.ingText(r.ingredients.filter((g) => g.sauce))) + "</textarea>" +
     '<label for="f-steps">만드는 순서 <small>한 줄에 하나씩</small></label><textarea id="f-steps" rows="7" placeholder="물에 된장을 풀어 끓여요.&#10;두부를 넣고 5분 더 끓여요.">' + v(r && r.steps.join("\n")) + "</textarea>" +
     '<label for="f-tip">메모 <small>없어도 돼요</small></label><textarea id="f-tip" rows="3">' + v(r && r.tip) + "</textarea>" +
     '<button class="btn" data-saveform>저장하기</button>';
@@ -346,11 +341,11 @@ async function saveForm() {
   if (!F.meals.length) return miss("어느 칸에 넣을지 하나 이상 골라 주세요.");
   const old = F.id && byId(F.id);
   const r = MENU.cleanMine({ id: F.id || "my-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: val("name"), meals: DATA.MEALS.map((m) => m.id).filter((m) => F.meals.includes(m)), time: val("time"),
-    ingredients: MENU.lines(val("ings")).map(MENU.parseIng), steps: MENU.stepsOf(val("steps")), tip: val("tip"), photo: F.photo, video: F.video, by: F.by, at: old ? old.at : Date.now() }, DATA);
+    ingredients: MENU.lines(val("ings")).map(MENU.parseIng).concat(MENU.lines(val("sauce")).map((l) => Object.assign(MENU.parseIng(l), { sauce: true }))), sauceName: F.sauceName, sauceNote: F.sauceNote, steps: MENU.stepsOf(val("steps")), tip: val("tip"), photo: F.photo, video: F.video, by: F.by, at: old ? old.at : Date.now() }, DATA);
   if (!r.ingredients.length && !r.steps.length) return miss("재료나 만드는 순서를 적어 주세요.", "ings");
   try { await STORE.put([r]); } catch (e) { return toast("저장하지 못했어요. 폰 저장 공간을 확인해 주세요."); }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  setMy(MY.filter((x) => x.id !== r.id).concat(r)); delete checks[r.id];
+  setMy(MY.filter((x) => x.id !== r.id).concat(r));
   closeForm(true); render(); openRecipe(r.id); toast("저장했어요.");
 }
 async function removeMine(id) {
@@ -391,7 +386,7 @@ function copy(text) {
 
 // ---------------- taps ----------------
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-fav],[data-open],[data-page],[data-home],[data-tag],[data-have],[data-clearhave],[data-back],[data-check],[data-copy],[data-install],[data-new],[data-edit],[data-copyedit],[data-del],[data-fm],[data-pick],[data-rmphoto],[data-saveform],[data-closeform],[data-backup],[data-restore]");
+  const t = e.target.closest("[data-fav],[data-open],[data-page],[data-home],[data-tag],[data-have],[data-clearhave],[data-back],[data-copy],[data-install],[data-new],[data-edit],[data-copyedit],[data-del],[data-fm],[data-pick],[data-rmphoto],[data-saveform],[data-closeform],[data-backup],[data-restore]");
   if (!t) return;
   const d = t.dataset;
   if (d.fav) { S.favs = MENU.toggle(S.favs, d.fav); save(); return render(); }
@@ -402,7 +397,6 @@ document.addEventListener("click", (e) => {
   if (d.have) { S.have = MENU.toggle(S.have, d.have); save(); return render(); }
   if ("clearhave" in d) { S.have = []; save(); return render(); }
   if ("back" in d) return closeDetail();
-  if (d.check) { const ck = checks[openId] || (checks[openId] = {}); ck[d.check] = !ck[d.check]; return renderDetail(); }
   if (d.copy) return copy(d.copy);
   if ("new" in d) return openForm(null);
   if ("edit" in d) return openForm(byId(openId));

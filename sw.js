@@ -1,4 +1,4 @@
-const CACHE = "menu-8";
+const CACHE = "menu-9";
 const CORE = ["./", "index.html", "recipes.js", "logic.js", "store.js", "art.js", "photos.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   "photos/chicken-porridge.jpg", "photos/omurice.jpg", "photos/pork-kimchi-stew.jpg", "photos/salmon-poke.jpg", "photos/samgyeopsal.jpg"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE))); self.skipWaiting(); });

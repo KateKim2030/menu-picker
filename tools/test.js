@@ -15,9 +15,9 @@ test("모든 요리에 이름·재료·순서·시간·칼로리·그림·칸이
   assert.deepStrictEqual(errs, [], errs.join("\n"));
 });
 test("검사기가 빠진 내용을 잡아낸다", () => {
-  const bad = { id: "Bad Id", name: "", tags: ["nope"], kind: "x", meals: ["brunch"], time: 200, ingredients: [{ name: "두부" }], steps: [""], art: { dish: "cup" } };
+  const bad = { id: "Bad Id", name: "", tags: ["nope"], kind: "x", meals: ["brunch"], time: 200, ingredients: [{ name: "두부", sauce: true }], steps: [""], art: { dish: "cup" } };
   const errs = M.validate(Object.assign({}, D, { RECIPES: [bad, R[0], R[0], Object.assign({}, R[1], { meals: [] })] }), ART.check);
-  ["id 는", "이름 없음", "모르는 주재료", "모르는 종류", "모르는 칸", "meals 없음", "조리 시간", "칼로리", "단백질", "재료가 2개 미만", "순서가 2개 미만", "모르는 그릇", "id 겹침"]
+  ["id 는", "이름 없음", "모르는 주재료", "모르는 종류", "모르는 칸", "meals 없음", "조리 시간", "칼로리", "단백질", "재료가 2개 미만", "양념장 재료 표시", "순서가 2개 미만", "모르는 그릇", "id 겹침"]
     .forEach((w) => assert(errs.some((e) => e.includes(w)), "못 잡음: " + w));
 });
 test("홈 화면 다섯 칸: 아침·점심·저녁·건강식·캠핑요리, 칸마다 메뉴 10개 이상", () => {
@@ -126,6 +126,12 @@ test("영상을 보고 쓴 요리: 영상 주소·만든 사람·인분이 맞�
   const c = M.cleanMine(Object.assign({}, v[0], { id: "my-1" }), D);
   assert.deepStrictEqual([c.video, c.by], [v[0].video, v[0].by]);
   assert.strictEqual(M.cleanMine({ id: "my-1", name: "x", video: '"><script>' }, D).video, "");
+});
+test("양념장: 섞는 요리는 네모 칸이 있고, 재료·양이 고쳐 저장해도 남는다", () => {
+  R.filter((r) => r.steps.some((s) => /양념장을 만들|양념을 만들|소스를 만들|드레싱을 만들/.test(s))).forEach((r) => assert(r.ingredients.some((g) => g.sauce), "양념장 칸 없음: " + r.name));
+  R.filter((r) => r.sauceName).forEach((r) => assert(r.ingredients.some((g) => !g.sauce) && r.ingredients.filter((g) => g.sauce).length >= 2, r.name));
+  const j = rec("potato-pork-jjageuli"), c = M.cleanMine(Object.assign({}, j, { id: "my-1" }), D), amt = (r) => r.ingredients.filter((g) => g.sauce).map((g) => g.name + " " + g.amount);
+  assert.deepStrictEqual(amt(c), amt(j)); assert(amt(j).includes("고추장 3~4숟갈")); assert.strictEqual(c.sauceName, "양념장");
 });
 test("지금 끼니", () => {
   assert.deepStrictEqual([7, 12, 19].map(M.mealNow), ["breakfast", "lunch", "dinner"]);

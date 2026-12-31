@@ -26,6 +26,7 @@
       if (!(r.protein > 0)) bad("단백질 없음");
       if (!Array.isArray(r.ingredients) || r.ingredients.length < 2) bad("재료가 2개 미만");
       else r.ingredients.forEach((g) => { if (!g || !g.name || !g.amount) bad("재료 이름이나 양이 빠짐"); });
+      if ((r.ingredients || []).some((g) => g && g.sauce) !== !!r.sauceName) bad("양념장 재료 표시와 제목이 안 맞음");
       if (!Array.isArray(r.steps) || r.steps.length < 2) bad("순서가 2개 미만");
       else r.steps.forEach((s) => { if (typeof s !== "string" || !s.trim()) bad("빈 순서"); });
       if (r.delivery != null && !String(r.delivery).trim()) bad("빈 배달 검색어");
@@ -94,9 +95,10 @@
     const str = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : ""), arr = (v) => (Array.isArray(v) ? v : []);
     const name = str(x.name, 60); if (!name) return null;
     const ok = data.MEALS.map((m) => m.id), meals = arr(x.meals).filter((m, i, a) => ok.indexOf(m) >= 0 && a.indexOf(m) === i);
-    const ingredients = arr(x.ingredients).map((g) => ({ name: str(g && g.name, 80), amount: str(g && g.amount, 80) })).filter((g) => g.name);
+    const ingredients = arr(x.ingredients).map((g) => ({ name: str(g && g.name, 80), amount: str(g && g.amount, 80), sauce: !!(g && g.sauce) })).filter((g) => g.name);
     const time = Math.round(+x.time), photo = typeof x.photo === "string" && /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|photos\/[a-z0-9-]+\.jpg)$/.test(x.photo) ? x.photo : "";
     return { id: x.id, mine: true, name: name, meals: meals, tags: guessTags(ingredients), time: time > 0 && time < 1000 ? time : 0, ingredients: ingredients,
+      sauceName: str(x.sauceName, 20) || "양념장", sauceNote: str(x.sauceNote, 200),
       steps: arr(x.steps).map((s) => str(s, 1000)).filter(Boolean), tip: str(x.tip, 2000), photo: photo, video: VIDEO.test(x.video) ? x.video : "", by: str(x.by, 30), at: +x.at || 0 };
   }
 

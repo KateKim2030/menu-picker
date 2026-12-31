@@ -27,7 +27,7 @@ STATES = {
     "05_camping": (st(), 'go("meal:camping")'),
     "06_camping_low": (st(), 'go("meal:camping");scrollTo(0,1150)'),
     "07_detail": (st(), D),
-    "08_detail_ing": (st(have=HAVE), D + 'checks[openId]={0:true,1:true};renderDetail();$("detail").scrollTop=470'),
+    "08_detail_ing": (st(have=HAVE), D + '$("detail").scrollTop=470'),
     "09_detail_steps": (st(), D + '$("detail").scrollTop=1010'),
     "10_favs": (st(favs=["egg-soup", "gambas", "cabbage-jeon"]), 'go("favs")'),
     "11_pantry": (st(have=HAVE), 'go("pantry")'),

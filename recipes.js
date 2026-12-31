@@ -13,6 +13,9 @@
 //   kcal/protein: 1인분 대략 값. 재료 양으로 어림한 추정치(공식 수치 아님)
 //   ingredients : { name: 재료, amount: 양 }  — 없어도 되는 재료는 opt: true 를 붙인다.
 //                 재료 이름이 PANTRY(우리 집 재료)에 있으면 "있음/없음"을 따지고, 없으면 양념으로 본다.
+//                 양념장·소스에 들어가는 재료에는 sauce: true 를 붙인다. 레시피에서 네모 칸으로 따로 나온다.
+//   sauceName   : 그 네모 칸의 제목 (양념장 / 양념 / 소스 / 드레싱 / 찍어 먹는 소스 …)
+//   sauceNote   : 네모 칸 아래 한 줄 설명 (없어도 됨)
 //   steps       : 만드는 순서, 한 문장씩
 //   tip         : 한 줄 도움말 (없어도 됨)
 //   serves      : 재료가 몇 인분인지 (없으면 1인분). kcal/protein 은 그래도 1인분 값
@@ -138,10 +141,11 @@
     // ── 성시경 유튜브 "[성시경 레시피]" 영상을 보고 새로 쓴 것 8개. 영상에서 말하지 않은 양은 지어내지 않고 "적당히"로 둔다.
     {
       id: "potato-pork-jjageuli", name: "감자 목살 짜글이", tags: ["meat"], kind: "soup", meals: ["dinner", "camping"], video: "yjsTAAnBZqs", by: "성시경", serves: 3, delivery: "짜글이", time: 40, kcal: 600, protein: 38,
+      sauceName: "양념장",
       ingredients: [
         { name: "돼지 목살", amount: "600g (덩어리)" }, { name: "감자", amount: "적당히" }, { name: "양파", amount: "큰 것 1개" }, { name: "대파", amount: "적당히" },
-        { name: "간장", amount: "2숟갈 (볶을 때 조금 더)" }, { name: "고추장", amount: "3~4숟갈" }, { name: "다진 마늘", amount: "2숟갈" }, { name: "고춧가루", amount: "2숟갈" }, { name: "청양 고춧가루", amount: "2숟갈" },
-        { name: "설탕", amount: "1숟갈" }, { name: "매실청", amount: "2숟갈" }, { name: "액젓", amount: "조금" }, { name: "맛술", amount: "조금" }, { name: "후추", amount: "조금" }, { name: "육수", amount: "적당히 (멸치·다시마·채소 아무거나)" },
+        { name: "간장", amount: "2숟갈 (볶을 때 조금 더)", sauce: true }, { name: "고추장", amount: "3~4숟갈", sauce: true }, { name: "다진 마늘", amount: "2숟갈", sauce: true }, { name: "고춧가루", amount: "2숟갈", sauce: true }, { name: "청양 고춧가루", amount: "2숟갈", sauce: true },
+        { name: "설탕", amount: "1숟갈", sauce: true }, { name: "매실청", amount: "2숟갈", sauce: true }, { name: "액젓", amount: "조금", sauce: true }, { name: "맛술", amount: "조금" }, { name: "후추", amount: "조금", sauce: true }, { name: "육수", amount: "적당히 (멸치·다시마·채소 아무거나)" },
       ],
       steps: [
         "목살과 껍질 벗긴 감자는 큼직하게 썰고, 대파와 양파도 썰어요.",
@@ -157,10 +161,11 @@
     },
     {
       id: "steamed-beef-veg", name: "고기야채찜", tags: ["meat", "mushroom"], kind: "steam", meals: ["dinner", "healthy"], video: "UcWhB9yDhWc", by: "성시경", serves: 2, time: 25, kcal: 380, protein: 28,
+      sauceName: "찍어 먹는 소스", sauceNote: "간장과 물은 1:1 비율이에요. 간장을 2숟갈 넣으면 물도 2숟갈 넣어요.",
       ingredients: [
         { name: "얇게 썬 소고기", amount: "적당히 (차돌박이 등)" }, { name: "숙주", amount: "적당히 (바닥에 깔 만큼)" }, { name: "배추", amount: "적당히 (알배기)" }, { name: "버섯", amount: "적당히 (표고)" }, { name: "대파", amount: "적당히" },
         { name: "청주", amount: "넉넉히 (화이트 와인도 돼요)" }, { name: "후추", amount: "조금" },
-        { name: "간장", amount: "소스용 1만큼" }, { name: "물", amount: "간장과 같은 양" }, { name: "설탕", amount: "간장보다 훨씬 적게" }, { name: "매실청", amount: "조금" }, { name: "레몬", amount: "조금" }, { name: "청양고추", amount: "조금" }, { name: "연겨자", amount: "조금" },
+        { name: "간장", amount: "1", sauce: true }, { name: "물", amount: "1", sauce: true }, { name: "설탕", amount: "1보다 훨씬 적게", sauce: true }, { name: "매실청", amount: "조금", sauce: true }, { name: "레몬", amount: "조금", sauce: true }, { name: "청양고추", amount: "조금", sauce: true }, { name: "연겨자", amount: "조금" },
       ],
       steps: [
         "찜기 아래 냄비에 물을 끓여요.",
@@ -192,9 +197,10 @@
     },
     {
       id: "spicy-braised-tofu", name: "두부 조림", tags: ["tofu", "meat", "egg"], kind: "steam", meals: ["dinner"], video: "3cbLYPSBjFo", by: "성시경", serves: 2, time: 35, kcal: 500, protein: 27,
+      sauceName: "양념장", sauceNote: "썰어 둔 대파·양파·청양고추를 여기에 버무려요.",
       ingredients: [
         { name: "두부", amount: "적당히" }, { name: "삼겹살", amount: "적당히 (얇은 것)" }, { name: "대파", amount: "넉넉히" }, { name: "양파", amount: "1/2개" }, { name: "계란", amount: "먹고 싶은 만큼", opt: true }, { name: "청양고추", amount: "적당히" },
-        { name: "간장", amount: "4숟갈쯤" }, { name: "고춧가루", amount: "4숟갈쯤 (간장과 같은 양)" }, { name: "다진 마늘", amount: "1숟갈" }, { name: "설탕", amount: "조금" }, { name: "액젓", amount: "조금" }, { name: "후추", amount: "조금" }, { name: "소금", amount: "조금 (두부 물기 뺄 때)" }, { name: "멸치다시마 육수", amount: "조금" },
+        { name: "간장", amount: "4숟갈쯤", sauce: true }, { name: "고춧가루", amount: "4숟갈쯤 (간장과 같은 양)", sauce: true }, { name: "다진 마늘", amount: "1숟갈", sauce: true }, { name: "설탕", amount: "조금", sauce: true }, { name: "액젓", amount: "조금", sauce: true }, { name: "후추", amount: "조금", sauce: true }, { name: "소금", amount: "조금 (두부 물기 뺄 때)" }, { name: "멸치다시마 육수", amount: "조금" },
       ],
       steps: [
         "키친타월에 소금을 뿌리고 먹기 좋게 썬 두부를 올린 뒤, 위에도 소금을 뿌려 물기를 빼요.",
@@ -227,8 +233,9 @@
     },
     {
       id: "gentle-suyuk", name: "수육", tags: ["meat", "kimchi"], kind: "steam", meals: ["dinner"], video: "Zh92ofOGAqY", by: "성시경", serves: 3, delivery: "보쌈", time: 80, kcal: 580, protein: 32,
+      sauceName: "고기 삶는 물",
       ingredients: [
-        { name: "삼겹살", amount: "적당히 (수육용 덩어리)" }, { name: "물", amount: "고기가 잠길 만큼" }, { name: "소금", amount: "크게 2숟갈 (바닷물보다 조금 덜 짜게)" }, { name: "설탕", amount: "1숟갈" }, { name: "미원", amount: "조금 넉넉히" }, { name: "통후추", amount: "조금" },
+        { name: "삼겹살", amount: "적당히 (수육용 덩어리)" }, { name: "물", amount: "고기가 잠길 만큼" }, { name: "소금", amount: "크게 2숟갈 (바닷물보다 조금 덜 짜게)", sauce: true }, { name: "설탕", amount: "1숟갈", sauce: true }, { name: "미원", amount: "조금 넉넉히", sauce: true }, { name: "통후추", amount: "조금", sauce: true },
         { name: "김치", amount: "적당히 (곁들임)" }, { name: "연겨자", amount: "조금" }, { name: "식초", amount: "조금 (김치가 시면 빼기)", opt: true },
       ],
       steps: [
@@ -244,9 +251,10 @@
     },
     {
       id: "pork-jowl-rice", name: "항정살 덮밥", tags: ["meat", "rice", "egg", "cabbage"], kind: "bowl", meals: ["lunch", "dinner"], video: "lMSjisuPbm4", by: "성시경", serves: 1, delivery: "항정살 덮밥", time: 25, kcal: 950, protein: 38,
+      sauceName: "소스", sauceNote: "숫자는 비율이에요. 간장을 2숟갈 넣으면 나머지 1도 2숟갈씩 넣어요.",
       ingredients: [
         { name: "항정살", amount: "적당히" }, { name: "밥", amount: "1공기" }, { name: "계란", amount: "2개" }, { name: "양배추", amount: "적당히" }, { name: "대파", amount: "적당히 (파채)" },
-        { name: "간장", amount: "1만큼" }, { name: "맛술", amount: "간장과 같은 양" }, { name: "청주", amount: "간장과 같은 양" }, { name: "설탕", amount: "간장과 같은 양" }, { name: "다진 마늘", amount: "조금" }, { name: "참기름", amount: "조금" }, { name: "소금", amount: "조금" }, { name: "후추", amount: "조금" },
+        { name: "간장", amount: "1", sauce: true }, { name: "맛술", amount: "1", sauce: true }, { name: "청주", amount: "1", sauce: true }, { name: "설탕", amount: "1", sauce: true }, { name: "다진 마늘", amount: "조금", sauce: true }, { name: "참기름", amount: "조금" }, { name: "소금", amount: "조금" }, { name: "후추", amount: "조금" },
       ],
       steps: [
         "계란은 노른자를 살려 프라이하고, 그릇에 밥과 파채를 담아요.",
@@ -261,9 +269,10 @@
     },
     {
       id: "doenjang-sulbap", name: "된장술밥", tags: ["rice", "meat"], kind: "soup", meals: ["dinner", "camping"], video: "7XBC7gJHEA0", by: "성시경", serves: 2, time: 25, kcal: 480, protein: 24,
+      sauceName: "양념",
       ingredients: [
         { name: "밥", amount: "1공기 (즉석밥도 돼요)" }, { name: "얇게 썬 소고기", amount: "적당히 (차돌박이)" }, { name: "애호박", amount: "적당히" }, { name: "양파", amount: "적당히" }, { name: "대파", amount: "적당히" },
-        { name: "된장", amount: "3숟갈" }, { name: "쌈장", amount: "1숟갈" }, { name: "고추장", amount: "1숟갈보다 적게" }, { name: "고춧가루", amount: "1숟갈" }, { name: "코인 육수", amount: "1개" }, { name: "참치액", amount: "조금 (액젓도 돼요)" }, { name: "다진 마늘", amount: "조금", opt: true }, { name: "물", amount: "적당히" },
+        { name: "된장", amount: "3숟갈", sauce: true }, { name: "쌈장", amount: "1숟갈", sauce: true }, { name: "고추장", amount: "1숟갈보다 적게", sauce: true }, { name: "고춧가루", amount: "1숟갈", sauce: true }, { name: "코인 육수", amount: "1개" }, { name: "참치액", amount: "조금 (액젓도 돼요)", sauce: true }, { name: "다진 마늘", amount: "조금", opt: true, sauce: true }, { name: "물", amount: "적당히" },
       ],
       steps: [
         "애호박과 양파는 비슷한 크기로 썰고 대파도 썰어요.",
@@ -279,10 +288,11 @@
     // ───────── 찌개·국·탕 ─────────
     {
       id: "pork-kimchi-stew", name: "돼지고기 김치찌개", tags: ["kimchi", "meat", "tofu"], kind: "soup", meals: ["dinner", "lunch", "camping"], delivery: "김치찌개", time: 25, kcal: 380, protein: 26,
+      sauceName: "양념",
       ingredients: [
         { name: "김치", amount: "150g (한 컵 조금 안 되게)" }, { name: "얇게 썬 돼지고기", amount: "100g (앞다리·찌개용)" }, { name: "두부", amount: "100g (1/3모)" },
-        { name: "양파", amount: "1/4개" }, { name: "대파", amount: "조금", opt: true }, { name: "고춧가루", amount: "1작은술" },
-        { name: "다진 마늘", amount: "1/2작은술" }, { name: "김치 국물", amount: "3큰술" }, { name: "물", amount: "350ml (종이컵 2컵)" },
+        { name: "양파", amount: "1/4개" }, { name: "대파", amount: "조금", opt: true }, { name: "고춧가루", amount: "1작은술", sauce: true },
+        { name: "다진 마늘", amount: "1/2작은술", sauce: true }, { name: "김치 국물", amount: "3큰술", sauce: true }, { name: "물", amount: "350ml (종이컵 2컵)" },
       ],
       steps: [
         "김치와 양파는 한입 크기로, 두부는 도톰하게 썰어요.",
@@ -296,10 +306,11 @@
     },
     {
       id: "doenjang-stew", name: "된장찌개", tags: ["tofu"], kind: "soup", meals: ["dinner", "breakfast", "camping"], delivery: "된장찌개", time: 20, kcal: 210, protein: 15,
+      sauceName: "양념",
       ingredients: [
         { name: "두부", amount: "100g (1/3모)" }, { name: "애호박", amount: "1/4개" }, { name: "양파", amount: "1/4개" },
         { name: "감자", amount: "1/2개", opt: true }, { name: "버섯", amount: "한 줌", opt: true }, { name: "대파", amount: "조금", opt: true },
-        { name: "된장", amount: "1큰술 반" }, { name: "고춧가루", amount: "1/2작은술" }, { name: "다진 마늘", amount: "1/2작은술" }, { name: "물", amount: "400ml (종이컵 2컵 넉넉히)" },
+        { name: "된장", amount: "1큰술 반", sauce: true }, { name: "고춧가루", amount: "1/2작은술", sauce: true }, { name: "다진 마늘", amount: "1/2작은술", sauce: true }, { name: "물", amount: "400ml (종이컵 2컵 넉넉히)" },
       ],
       steps: [
         "감자, 애호박, 양파, 두부를 비슷한 크기로 깍둑 썰어요.",
@@ -313,10 +324,11 @@
     },
     {
       id: "sprout-hangover-soup", name: "콩나물 해장국", tags: ["rice", "egg"], kind: "soup", meals: ["breakfast", "lunch"], delivery: "콩나물국밥", time: 15, kcal: 330, protein: 16,
+      sauceName: "양념",
       ingredients: [
         { name: "콩나물", amount: "150g (반 봉지)" }, { name: "밥", amount: "반 공기" }, { name: "계란", amount: "1개" },
-        { name: "대파", amount: "조금", opt: true }, { name: "김치", amount: "조금", opt: true }, { name: "새우젓", amount: "1작은술 (없으면 소금)" },
-        { name: "다진 마늘", amount: "1/2작은술" }, { name: "국간장", amount: "1작은술" }, { name: "물", amount: "500ml (종이컵 3컵 조금 안 되게)" },
+        { name: "대파", amount: "조금", opt: true }, { name: "김치", amount: "조금", opt: true }, { name: "새우젓", amount: "1작은술 (없으면 소금)", sauce: true },
+        { name: "다진 마늘", amount: "1/2작은술", sauce: true }, { name: "국간장", amount: "1작은술", sauce: true }, { name: "물", amount: "500ml (종이컵 3컵 조금 안 되게)" },
       ],
       steps: [
         "냄비에 물과 씻은 콩나물을 넣고 뚜껑을 연 채로 끓여요.",
@@ -379,11 +391,12 @@
     },
     {
       id: "budae-stew", name: "부대찌개", tags: ["meat", "kimchi", "noodle"], kind: "soup", meals: ["camping", "dinner"], delivery: "부대찌개", time: 20, kcal: 560, protein: 24,
+      sauceName: "양념장",
       ingredients: [
         { name: "햄", amount: "80g (통조림 햄 1/3캔)" }, { name: "비엔나 소시지", amount: "5개" }, { name: "김치", amount: "80g (반 컵)" },
         { name: "두부", amount: "80g (1/4모)", opt: true }, { name: "양파", amount: "1/4개" }, { name: "대파", amount: "조금", opt: true },
         { name: "라면", amount: "면만 반 개", opt: true }, { name: "슬라이스 치즈", amount: "1장", opt: true },
-        { name: "고춧가루", amount: "1큰술" }, { name: "고추장", amount: "1/2큰술" }, { name: "간장", amount: "1큰술" }, { name: "다진 마늘", amount: "1작은술" },
+        { name: "고춧가루", amount: "1큰술", sauce: true }, { name: "고추장", amount: "1/2큰술", sauce: true }, { name: "간장", amount: "1큰술", sauce: true }, { name: "다진 마늘", amount: "1작은술", sauce: true },
         { name: "물", amount: "450ml (종이컵 2컵 반)" },
       ],
       steps: [
@@ -398,10 +411,11 @@
     },
     {
       id: "dakbokkeumtang", name: "닭볶음탕", tags: ["meat"], kind: "soup", meals: ["dinner", "camping"], delivery: "닭볶음탕", time: 40, kcal: 480, protein: 34,
+      sauceName: "양념장",
       ingredients: [
         { name: "닭다리살", amount: "200g (뼈 있는 닭이면 300g)" }, { name: "감자", amount: "1개" }, { name: "양파", amount: "1/2개" },
-        { name: "당근", amount: "1/4개", opt: true }, { name: "대파", amount: "조금", opt: true }, { name: "고추장", amount: "1큰술" },
-        { name: "고춧가루", amount: "1큰술" }, { name: "간장", amount: "2큰술" }, { name: "설탕", amount: "1/2큰술" }, { name: "다진 마늘", amount: "1작은술" },
+        { name: "당근", amount: "1/4개", opt: true }, { name: "대파", amount: "조금", opt: true }, { name: "고추장", amount: "1큰술", sauce: true },
+        { name: "고춧가루", amount: "1큰술", sauce: true }, { name: "간장", amount: "2큰술", sauce: true }, { name: "설탕", amount: "1/2큰술", sauce: true }, { name: "다진 마늘", amount: "1작은술", sauce: true },
         { name: "물", amount: "300ml (종이컵 1컵 반 넉넉히)" },
       ],
       steps: [
@@ -436,11 +450,12 @@
     // ───────── 고기 ─────────
     {
       id: "dakgalbi", name: "닭갈비", tags: ["meat", "cabbage"], kind: "stirfry", meals: ["camping", "dinner"], delivery: "닭갈비", time: 30, kcal: 520, protein: 36,
+      sauceName: "양념장",
       ingredients: [
         { name: "닭다리살", amount: "200g" }, { name: "양배추", amount: "150g (두 줌)" }, { name: "양파", amount: "1/4개" },
         { name: "떡볶이 떡", amount: "한 줌", opt: true }, { name: "깻잎", amount: "5장", opt: true }, { name: "대파", amount: "조금", opt: true },
-        { name: "고추장", amount: "1큰술 반" }, { name: "고춧가루", amount: "1큰술" }, { name: "간장", amount: "1큰술" },
-        { name: "설탕", amount: "1큰술" }, { name: "다진 마늘", amount: "1작은술" }, { name: "식용유", amount: "1큰술" },
+        { name: "고추장", amount: "1큰술 반", sauce: true }, { name: "고춧가루", amount: "1큰술", sauce: true }, { name: "간장", amount: "1큰술", sauce: true },
+        { name: "설탕", amount: "1큰술", sauce: true }, { name: "다진 마늘", amount: "1작은술", sauce: true }, { name: "식용유", amount: "1큰술" },
       ],
       steps: [
         "닭다리살을 한입 크기로 잘라요.",
@@ -455,10 +470,11 @@
     },
     {
       id: "jeyuk", name: "제육볶음", tags: ["meat"], kind: "stirfry", meals: ["dinner", "lunch", "camping"], delivery: "제육볶음", time: 20, kcal: 450, protein: 28,
+      sauceName: "양념장",
       ingredients: [
         { name: "얇게 썬 돼지고기", amount: "150g (앞다리·불고기용)" }, { name: "양파", amount: "1/2개" }, { name: "대파", amount: "조금", opt: true },
-        { name: "양배추", amount: "한 줌", opt: true }, { name: "고추장", amount: "1큰술" }, { name: "고춧가루", amount: "1큰술" },
-        { name: "간장", amount: "1큰술" }, { name: "설탕", amount: "1/2큰술" }, { name: "다진 마늘", amount: "1작은술" }, { name: "식용유", amount: "1작은술" },
+        { name: "양배추", amount: "한 줌", opt: true }, { name: "고추장", amount: "1큰술", sauce: true }, { name: "고춧가루", amount: "1큰술", sauce: true },
+        { name: "간장", amount: "1큰술", sauce: true }, { name: "설탕", amount: "1/2큰술", sauce: true }, { name: "다진 마늘", amount: "1작은술", sauce: true }, { name: "식용유", amount: "1작은술" },
       ],
       steps: [
         "고추장, 고춧가루, 간장, 설탕, 마늘을 섞어 돼지고기에 버무려요.",
@@ -472,10 +488,11 @@
     },
     {
       id: "bulgogi", name: "소불고기", tags: ["meat", "mushroom"], kind: "stirfry", meals: ["dinner", "lunch", "camping"], delivery: "불고기", time: 25, kcal: 400, protein: 30,
+      sauceName: "양념장",
       ingredients: [
         { name: "얇게 썬 소고기", amount: "150g (불고기용)" }, { name: "양파", amount: "1/4개" }, { name: "버섯", amount: "50g (한 줌)" },
-        { name: "당근", amount: "조금", opt: true }, { name: "대파", amount: "조금", opt: true }, { name: "간장", amount: "2큰술" },
-        { name: "설탕", amount: "1큰술" }, { name: "다진 마늘", amount: "1작은술" }, { name: "참기름", amount: "1작은술" }, { name: "후추", amount: "조금" },
+        { name: "당근", amount: "조금", opt: true }, { name: "대파", amount: "조금", opt: true }, { name: "간장", amount: "2큰술", sauce: true },
+        { name: "설탕", amount: "1큰술", sauce: true }, { name: "다진 마늘", amount: "1작은술", sauce: true }, { name: "참기름", amount: "1작은술", sauce: true }, { name: "후추", amount: "조금", sauce: true },
       ],
       steps: [
         "소고기는 키친타월로 핏물을 눌러 닦아요.",
@@ -539,11 +556,12 @@
     },
     {
       id: "tangsuyuk", name: "탕수육", tags: ["meat"], kind: "pan", meals: ["dinner"], delivery: "탕수육", time: 40, kcal: 650, protein: 30,
+      sauceName: "소스",
       ingredients: [
         { name: "돼지 등심", amount: "150g" }, { name: "전분", amount: "종이컵 반 컵" }, { name: "계란", amount: "흰자 1개" },
         { name: "양파", amount: "1/4개" }, { name: "당근", amount: "조금", opt: true }, { name: "오이", amount: "조금", opt: true },
-        { name: "식용유", amount: "종이컵 1컵 반 (작은 냄비에 2cm)" }, { name: "설탕", amount: "3큰술" }, { name: "식초", amount: "2큰술" },
-        { name: "간장", amount: "1큰술" }, { name: "소금", amount: "한 꼬집" }, { name: "물", amount: "100ml + 전분물 2큰술" },
+        { name: "식용유", amount: "종이컵 1컵 반 (작은 냄비에 2cm)" }, { name: "설탕", amount: "3큰술", sauce: true }, { name: "식초", amount: "2큰술", sauce: true },
+        { name: "간장", amount: "1큰술", sauce: true }, { name: "소금", amount: "한 꼬집" }, { name: "물", amount: "100ml + 전분물 2큰술", sauce: true },
       ],
       steps: [
         "등심을 손가락 굵기로 길게 썰어 소금을 뿌려요.",
@@ -574,9 +592,10 @@
     },
     {
       id: "chicken-skewers", name: "닭꼬치", tags: ["meat"], kind: "pan", meals: ["camping", "dinner"], delivery: "닭꼬치", time: 30, kcal: 380, protein: 34,
+      sauceName: "소스",
       ingredients: [
-        { name: "닭다리살", amount: "200g" }, { name: "대파", amount: "1대" }, { name: "간장", amount: "2큰술" },
-        { name: "설탕", amount: "1큰술" }, { name: "맛술", amount: "1큰술 (없으면 물)" }, { name: "다진 마늘", amount: "1/2작은술" }, { name: "식용유", amount: "1작은술" },
+        { name: "닭다리살", amount: "200g" }, { name: "대파", amount: "1대" }, { name: "간장", amount: "2큰술", sauce: true },
+        { name: "설탕", amount: "1큰술", sauce: true }, { name: "맛술", amount: "1큰술 (없으면 물)", sauce: true }, { name: "다진 마늘", amount: "1/2작은술", sauce: true }, { name: "식용유", amount: "1작은술" },
       ],
       steps: [
         "닭다리살과 대파를 한입 크기로 잘라 꼬치에 번갈아 꽂아요.",
@@ -625,10 +644,11 @@
     },
     {
       id: "beef-pho", name: "소고기 쌀국수", tags: ["noodle", "meat"], kind: "soup", meals: ["lunch", "dinner"], delivery: "쌀국수", time: 25, kcal: 430, protein: 26,
+      sauceName: "양념",
       ingredients: [
         { name: "쌀국수 면", amount: "80g (1인분)" }, { name: "얇게 썬 소고기", amount: "100g (샤브샤브용)" }, { name: "숙주", amount: "100g (두 줌)" },
-        { name: "양파", amount: "1/4개" }, { name: "대파", amount: "조금", opt: true }, { name: "액젓", amount: "1큰술 (멸치·까나리 아무거나)" },
-        { name: "국간장", amount: "1작은술" }, { name: "다진 마늘", amount: "1/2작은술" }, { name: "후추", amount: "넉넉히" }, { name: "물", amount: "600ml (사골 육수면 더 좋아요)" },
+        { name: "양파", amount: "1/4개" }, { name: "대파", amount: "조금", opt: true }, { name: "액젓", amount: "1큰술 (멸치·까나리 아무거나)", sauce: true },
+        { name: "국간장", amount: "1작은술", sauce: true }, { name: "다진 마늘", amount: "1/2작은술", sauce: true }, { name: "후추", amount: "넉넉히" }, { name: "물", amount: "600ml (사골 육수면 더 좋아요)" },
         { name: "레몬즙", amount: "조금 (빼도 돼요)" },
       ],
       steps: [
@@ -661,10 +681,11 @@
     },
     {
       id: "bibim-guksu", name: "비빔국수", tags: ["noodle", "kimchi"], kind: "bowl", meals: ["lunch"], delivery: "비빔국수", time: 15, kcal: 460, protein: 14,
+      sauceName: "양념장",
       ingredients: [
         { name: "소면", amount: "100g (500원 동전 굵기 한 줌)" }, { name: "김치", amount: "한 줌", opt: true }, { name: "오이", amount: "1/4개", opt: true },
-        { name: "계란", amount: "삶은 것 반 개", opt: true }, { name: "고추장", amount: "1큰술 반" }, { name: "식초", amount: "1큰술" },
-        { name: "설탕", amount: "1큰술" }, { name: "간장", amount: "1작은술" }, { name: "참기름", amount: "1큰술" }, { name: "깨", amount: "조금" },
+        { name: "계란", amount: "삶은 것 반 개", opt: true }, { name: "고추장", amount: "1큰술 반", sauce: true }, { name: "식초", amount: "1큰술", sauce: true },
+        { name: "설탕", amount: "1큰술", sauce: true }, { name: "간장", amount: "1작은술", sauce: true }, { name: "참기름", amount: "1큰술", sauce: true }, { name: "깨", amount: "조금" },
       ],
       steps: [
         "고추장, 식초, 설탕, 간장, 참기름을 섞어 양념장을 만들어요.",
@@ -711,10 +732,11 @@
     },
     {
       id: "yaki-udon", name: "볶음우동", tags: ["noodle", "cabbage", "meat"], kind: "stirfry", meals: ["lunch", "camping", "dinner"], delivery: "볶음우동", time: 15, kcal: 520, protein: 20,
+      sauceName: "양념",
       ingredients: [
         { name: "우동면", amount: "1봉 (200g)" }, { name: "양배추", amount: "100g (한 줌 넉넉히)" }, { name: "베이컨", amount: "2줄 (얇게 썬 돼지고기도 좋아요)" },
-        { name: "양파", amount: "1/4개" }, { name: "대파", amount: "조금", opt: true }, { name: "굴소스", amount: "1큰술" },
-        { name: "간장", amount: "1큰술" }, { name: "설탕", amount: "1/2작은술" }, { name: "식용유", amount: "1작은술" }, { name: "후추", amount: "조금" },
+        { name: "양파", amount: "1/4개" }, { name: "대파", amount: "조금", opt: true }, { name: "굴소스", amount: "1큰술", sauce: true },
+        { name: "간장", amount: "1큰술", sauce: true }, { name: "설탕", amount: "1/2작은술", sauce: true }, { name: "식용유", amount: "1작은술" }, { name: "후추", amount: "조금" },
       ],
       steps: [
         "우동면을 끓는 물에 1분 데쳐 풀고 물기를 빼요.",
@@ -793,10 +815,11 @@
     },
     {
       id: "tteokbokki", name: "떡볶이", tags: ["noodle", "seafood"], kind: "stirfry", meals: ["lunch", "camping", "dinner"], delivery: "떡볶이", time: 20, kcal: 520, protein: 14,
+      sauceName: "양념",
       ingredients: [
         { name: "떡볶이 떡", amount: "200g (두 줌)" }, { name: "어묵", amount: "2장" }, { name: "대파", amount: "반 대" },
-        { name: "양배추", amount: "한 줌", opt: true }, { name: "계란", amount: "삶은 것 1개", opt: true }, { name: "고추장", amount: "1큰술 반" },
-        { name: "고춧가루", amount: "1/2큰술" }, { name: "설탕", amount: "1큰술 반" }, { name: "간장", amount: "1큰술" }, { name: "물", amount: "300ml (종이컵 1컵 반 넉넉히)" },
+        { name: "양배추", amount: "한 줌", opt: true }, { name: "계란", amount: "삶은 것 1개", opt: true }, { name: "고추장", amount: "1큰술 반", sauce: true },
+        { name: "고춧가루", amount: "1/2큰술", sauce: true }, { name: "설탕", amount: "1큰술 반", sauce: true }, { name: "간장", amount: "1큰술", sauce: true }, { name: "물", amount: "300ml (종이컵 1컵 반 넉넉히)" },
       ],
       steps: [
         "떡이 딱딱하면 물에 10분 담가 둬요. 어묵은 세모나게 썰어요.",
@@ -845,10 +868,11 @@
     // ───────── 밥 ─────────
     {
       id: "kimchi-fried-rice", name: "김치볶음밥", tags: ["kimchi", "rice", "egg"], kind: "bowl", meals: ["lunch", "breakfast", "camping"], delivery: "김치볶음밥", time: 15, kcal: 560, protein: 18,
+      sauceName: "양념",
       ingredients: [
         { name: "밥", amount: "1공기 (찬밥이 좋아요)" }, { name: "김치", amount: "100g (반 컵)" }, { name: "계란", amount: "1개" },
         { name: "햄", amount: "50g (참치캔·베이컨도 좋아요)", opt: true }, { name: "대파", amount: "조금", opt: true }, { name: "식용유", amount: "1큰술" },
-        { name: "간장", amount: "1작은술" }, { name: "설탕", amount: "1/2작은술" }, { name: "참기름", amount: "1작은술" }, { name: "김가루", amount: "조금", opt: true },
+        { name: "간장", amount: "1작은술", sauce: true }, { name: "설탕", amount: "1/2작은술", sauce: true }, { name: "참기름", amount: "1작은술", sauce: true }, { name: "김가루", amount: "조금", opt: true },
       ],
       steps: [
         "김치와 햄을 잘게 썰어요.",
@@ -931,10 +955,11 @@
     },
     {
       id: "bibimbap", name: "비빔밥", tags: ["rice", "egg"], kind: "bowl", meals: ["lunch", "healthy", "dinner"], delivery: "비빔밥", time: 20, kcal: 520, protein: 19,
+      sauceName: "양념",
       ingredients: [
         { name: "밥", amount: "1공기" }, { name: "계란", amount: "1개" }, { name: "콩나물", amount: "한 줌 (숙주도 좋아요)" },
         { name: "애호박", amount: "1/4개" }, { name: "당근", amount: "1/4개" }, { name: "버섯", amount: "한 줌", opt: true },
-        { name: "고추장", amount: "1큰술" }, { name: "참기름", amount: "1큰술" }, { name: "식용유", amount: "1작은술" }, { name: "소금", amount: "조금" },
+        { name: "고추장", amount: "1큰술", sauce: true }, { name: "참기름", amount: "1큰술", sauce: true }, { name: "식용유", amount: "1작은술" }, { name: "소금", amount: "조금" },
       ],
       steps: [
         "콩나물을 끓는 물에 3분 데쳐 소금, 참기름 조금으로 무쳐요.",
@@ -948,10 +973,11 @@
     },
     {
       id: "sprouts-rice", name: "콩나물밥", tags: ["rice"], kind: "bowl", meals: ["healthy", "dinner", "lunch"], time: 25, kcal: 400, protein: 14,
+      sauceName: "양념장", sauceNote: "다진 대파도 함께 섞어요.",
       ingredients: [
         { name: "콩나물", amount: "150g (반 봉지)" }, { name: "밥", amount: "1공기" }, { name: "다진 돼지고기", amount: "50g", opt: true },
-        { name: "대파", amount: "조금", opt: true }, { name: "간장", amount: "2큰술" }, { name: "고춧가루", amount: "1작은술" },
-        { name: "참기름", amount: "1작은술" }, { name: "깨", amount: "조금" }, { name: "물", amount: "3큰술" },
+        { name: "대파", amount: "조금", opt: true }, { name: "간장", amount: "2큰술", sauce: true }, { name: "고춧가루", amount: "1작은술", sauce: true },
+        { name: "참기름", amount: "1작은술", sauce: true }, { name: "깨", amount: "조금", sauce: true }, { name: "물", amount: "3큰술" },
       ],
       steps: [
         "냄비에 씻은 콩나물과 물 3큰술을 넣고 뚜껑을 덮어 중불에서 5분 쪄요.",
@@ -982,9 +1008,10 @@
     },
     {
       id: "tuna-mayo-rice", name: "참치마요 덮밥", tags: ["rice", "seafood", "egg"], kind: "bowl", meals: ["lunch", "breakfast", "camping"], delivery: "참치마요", time: 10, kcal: 560, protein: 27,
+      sauceName: "양념장",
       ingredients: [
         { name: "밥", amount: "1공기" }, { name: "참치캔", amount: "작은 것 1개 (100g)" }, { name: "계란", amount: "1개" },
-        { name: "마요네즈", amount: "1큰술 반" }, { name: "간장", amount: "1큰술" }, { name: "설탕", amount: "1/2작은술" },
+        { name: "마요네즈", amount: "1큰술 반" }, { name: "간장", amount: "1큰술", sauce: true }, { name: "설탕", amount: "1/2작은술", sauce: true },
         { name: "김가루", amount: "넉넉히", opt: true }, { name: "식용유", amount: "1작은술" },
       ],
       steps: [
@@ -1030,10 +1057,11 @@
     },
     {
       id: "salmon-poke", name: "연어 포케", tags: ["seafood", "rice"], kind: "bowl", meals: ["healthy", "lunch"], delivery: "포케", time: 15, kcal: 480, protein: 27,
+      sauceName: "양념장",
       ingredients: [
         { name: "연어", amount: "100g (횟감용)" }, { name: "밥", amount: "반 공기 넉넉히" }, { name: "샐러드 채소", amount: "한 줌" },
-        { name: "오이", amount: "1/4개", opt: true }, { name: "양파", amount: "조금", opt: true }, { name: "간장", amount: "1큰술" },
-        { name: "참기름", amount: "1작은술" }, { name: "식초", amount: "1작은술" }, { name: "깨", amount: "조금" }, { name: "고추냉이", amount: "조금 (빼도 돼요)" },
+        { name: "오이", amount: "1/4개", opt: true }, { name: "양파", amount: "조금", opt: true }, { name: "간장", amount: "1큰술", sauce: true },
+        { name: "참기름", amount: "1작은술", sauce: true }, { name: "식초", amount: "1작은술", sauce: true }, { name: "깨", amount: "조금" }, { name: "고추냉이", amount: "조금 (빼도 돼요)", sauce: true },
       ],
       steps: [
         "연어를 깍둑 썰어요.",
@@ -1049,10 +1077,11 @@
     // ───────── 구이·전·샐러드·빵 ─────────
     {
       id: "chicken-salad", name: "닭가슴살 샐러드", tags: ["meat"], kind: "fresh", meals: ["healthy", "lunch", "dinner"], delivery: "샐러드", time: 10, kcal: 280, protein: 28,
+      sauceName: "드레싱",
       ingredients: [
         { name: "익힌 닭가슴살", amount: "100g (1팩)" }, { name: "샐러드 채소", amount: "80g (두 줌)" }, { name: "방울토마토", amount: "5개" },
-        { name: "오이", amount: "1/4개", opt: true }, { name: "계란", amount: "삶은 것 1개", opt: true }, { name: "올리브유", amount: "1큰술" },
-        { name: "식초", amount: "1큰술 (레몬즙·발사믹도 좋아요)" }, { name: "꿀", amount: "1작은술 (올리고당도 돼요)" }, { name: "소금", amount: "두 꼬집" }, { name: "후추", amount: "조금" },
+        { name: "오이", amount: "1/4개", opt: true }, { name: "계란", amount: "삶은 것 1개", opt: true }, { name: "올리브유", amount: "1큰술", sauce: true },
+        { name: "식초", amount: "1큰술 (레몬즙·발사믹도 좋아요)", sauce: true }, { name: "꿀", amount: "1작은술 (올리고당도 돼요)", sauce: true }, { name: "소금", amount: "두 꼬집", sauce: true }, { name: "후추", amount: "조금", sauce: true },
       ],
       steps: [
         "채소를 씻어 물기를 털고 한입 크기로 뜯어요.",
@@ -1114,10 +1143,11 @@
     },
     {
       id: "seafood-pajeon", name: "해물파전", tags: ["seafood", "egg"], kind: "pan", meals: ["dinner", "camping", "lunch"], delivery: "해물파전", time: 20, kcal: 480, protein: 22,
+      sauceName: "찍어 먹는 소스",
       ingredients: [
         { name: "쪽파", amount: "한 줌 (대파 2대도 돼요)" }, { name: "해물 믹스", amount: "100g (냉동, 새우·오징어)" }, { name: "부침가루", amount: "종이컵 1컵" },
         { name: "계란", amount: "1개" }, { name: "물", amount: "종이컵 1컵 조금 안 되게 (찬물)" }, { name: "식용유", amount: "2큰술" },
-        { name: "간장", amount: "1큰술 (찍어 먹을 것)" }, { name: "식초", amount: "1작은술" },
+        { name: "간장", amount: "1큰술 (찍어 먹을 것)", sauce: true }, { name: "식초", amount: "1작은술", sauce: true },
       ],
       steps: [
         "해물은 해동해서 물기를 꼭 닦고, 쪽파는 팬 길이에 맞춰 잘라요.",
@@ -1179,9 +1209,10 @@
     },
     {
       id: "cabbage-tuna-rice", name: "양배추 참치 덮밥", tags: ["cabbage"], kind: "bowl", meals: ["lunch", "healthy"], time: 15, kcal: 370, protein: 23,
+      sauceName: "양념",
       ingredients: [
         { name: "양배추", amount: "120g (한 줌 반)" }, { name: "참치캔", amount: "작은 것 1개 (100g)" }, { name: "밥", amount: "반 공기" },
-        { name: "간장", amount: "1큰술" }, { name: "참기름", amount: "1작은술" }, { name: "물", amount: "2큰술" }, { name: "대파", amount: "조금", opt: true },
+        { name: "간장", amount: "1큰술", sauce: true }, { name: "참기름", amount: "1작은술", sauce: true }, { name: "물", amount: "2큰술", sauce: true }, { name: "대파", amount: "조금", opt: true },
       ],
       steps: [
         "양배추는 한입 크기로 썰고, 참치는 체에 받쳐 기름을 빼요.",
@@ -1194,9 +1225,10 @@
     },
     {
       id: "cabbage-steam-tofu-ssam", name: "양배추 찜과 두부 쌈장", tags: ["cabbage", "tofu"], kind: "steam", meals: ["dinner", "healthy"], time: 15, kcal: 220, protein: 14,
+      sauceName: "두부 쌈장", sauceNote: "으깬 두부에 섞어요.",
       ingredients: [
-        { name: "양배추", amount: "200g (큰 잎 4~5장)" }, { name: "두부", amount: "100g (1/3모)" }, { name: "된장", amount: "1큰술" },
-        { name: "참기름", amount: "1작은술" }, { name: "깨", amount: "1작은술", opt: true }, { name: "다진 마늘", amount: "조금" },
+        { name: "양배추", amount: "200g (큰 잎 4~5장)" }, { name: "두부", amount: "100g (1/3모)" }, { name: "된장", amount: "1큰술", sauce: true },
+        { name: "참기름", amount: "1작은술", sauce: true }, { name: "깨", amount: "1작은술", opt: true, sauce: true }, { name: "다진 마늘", amount: "조금", sauce: true },
       ],
       steps: [
         "양배추 잎을 씻어 물기가 있는 채로 접시에 담고, 뚜껑을 덮어 전자레인지에 4분 돌려요.",
@@ -1224,9 +1256,10 @@
     },
     {
       id: "cabbage-yogurt-slaw", name: "요거트 코울슬로", tags: ["cabbage"], kind: "fresh", meals: ["breakfast", "lunch", "healthy"], time: 10, kcal: 120, protein: 4,
+      sauceName: "드레싱",
       ingredients: [
-        { name: "양배추", amount: "150g (두 줌)" }, { name: "당근", amount: "30g (엄지만큼)" }, { name: "플레인 요거트", amount: "3큰술" },
-        { name: "마요네즈", amount: "1작은술" }, { name: "식초", amount: "1작은술" }, { name: "설탕", amount: "1/2작은술" }, { name: "소금", amount: "두 꼬집" },
+        { name: "양배추", amount: "150g (두 줌)" }, { name: "당근", amount: "30g (엄지만큼)" }, { name: "플레인 요거트", amount: "3큰술", sauce: true },
+        { name: "마요네즈", amount: "1작은술", sauce: true }, { name: "식초", amount: "1작은술", sauce: true }, { name: "설탕", amount: "1/2작은술", sauce: true }, { name: "소금", amount: "두 꼬집" },
       ],
       steps: [
         "양배추와 당근을 가늘게 채 썰어요.",
@@ -1285,9 +1318,10 @@
     // ───────── 두부 ─────────
     {
       id: "tofu-panfry", name: "두부 부침과 양념장", tags: ["tofu"], kind: "pan", meals: ["dinner", "healthy"], time: 15, kcal: 240, protein: 14,
+      sauceName: "양념장", sauceNote: "다진 대파도 함께 섞어요.",
       ingredients: [
-        { name: "두부", amount: "150g (반 모)" }, { name: "식용유", amount: "2작은술" }, { name: "간장", amount: "1큰술" },
-        { name: "고춧가루", amount: "1/2작은술" }, { name: "참기름", amount: "1/2작은술" }, { name: "대파", amount: "조금", opt: true }, { name: "소금", amount: "한 꼬집" },
+        { name: "두부", amount: "150g (반 모)" }, { name: "식용유", amount: "2작은술" }, { name: "간장", amount: "1큰술", sauce: true },
+        { name: "고춧가루", amount: "1/2작은술", sauce: true }, { name: "참기름", amount: "1/2작은술", sauce: true }, { name: "대파", amount: "조금", opt: true }, { name: "소금", amount: "한 꼬집" },
       ],
       steps: [
         "두부를 1cm 두께로 썰어 키친타월로 물기를 닦고 소금을 살짝 뿌려요.",
@@ -1345,9 +1379,10 @@
     },
     {
       id: "tofu-soy-rice", name: "간장 두부 덮밥", tags: ["tofu"], kind: "bowl", meals: ["lunch", "healthy"], time: 15, kcal: 350, protein: 17,
+      sauceName: "양념장",
       ingredients: [
-        { name: "두부", amount: "150g (반 모)" }, { name: "밥", amount: "반 공기" }, { name: "간장", amount: "1큰술" },
-        { name: "올리고당", amount: "1작은술" }, { name: "물", amount: "3큰술" }, { name: "식용유", amount: "1작은술" }, { name: "대파", amount: "조금", opt: true },
+        { name: "두부", amount: "150g (반 모)" }, { name: "밥", amount: "반 공기" }, { name: "간장", amount: "1큰술", sauce: true },
+        { name: "올리고당", amount: "1작은술", sauce: true }, { name: "물", amount: "3큰술", sauce: true }, { name: "식용유", amount: "1작은술" }, { name: "대파", amount: "조금", opt: true },
       ],
       steps: [
         "두부는 깍둑 썰어 키친타월로 물기를 닦아요.",
@@ -1360,9 +1395,10 @@
     },
     {
       id: "tofu-salad", name: "두부 샐러드", tags: ["tofu"], kind: "fresh", meals: ["lunch", "healthy"], delivery: "샐러드", time: 10, kcal: 220, protein: 16,
+      sauceName: "드레싱",
       ingredients: [
         { name: "두부", amount: "150g (반 모)" }, { name: "샐러드 채소", amount: "한 줌 (50g)" }, { name: "방울토마토", amount: "5개" },
-        { name: "간장", amount: "1큰술" }, { name: "식초", amount: "1큰술" }, { name: "참기름", amount: "1작은술" }, { name: "깨", amount: "1작은술", opt: true },
+        { name: "간장", amount: "1큰술", sauce: true }, { name: "식초", amount: "1큰술", sauce: true }, { name: "참기름", amount: "1작은술", sauce: true }, { name: "깨", amount: "1작은술", opt: true, sauce: true },
       ],
       steps: [
         "두부는 깍둑 썰어 키친타월 위에 5분 올려 물기를 빼요.",
@@ -1452,9 +1488,10 @@
     },
     {
       id: "egg-soft-boiled-salad", name: "반숙란 샐러드", tags: ["egg"], kind: "fresh", meals: ["breakfast", "lunch", "healthy"], delivery: "샐러드", time: 15, kcal: 210, protein: 13,
+      sauceName: "드레싱",
       ingredients: [
         { name: "계란", amount: "2개" }, { name: "샐러드 채소", amount: "60g (한 줌)" }, { name: "방울토마토", amount: "5개" },
-        { name: "올리브유", amount: "1작은술" }, { name: "식초", amount: "1작은술" }, { name: "소금", amount: "두 꼬집" }, { name: "후추", amount: "조금" },
+        { name: "올리브유", amount: "1작은술", sauce: true }, { name: "식초", amount: "1작은술", sauce: true }, { name: "소금", amount: "두 꼬집", sauce: true }, { name: "후추", amount: "조금", sauce: true },
       ],
       steps: [
         "끓는 물에 계란을 국자로 살살 넣고 7분 삶아요.",
@@ -1529,10 +1566,11 @@
     // ───────── 샤브샤브·찜·버섯·고기 ─────────
     {
       id: "beef-mushroom-shabu", name: "버섯 소고기 샤브샤브", tags: ["meat", "mushroom"], kind: "soup", meals: ["dinner", "healthy", "camping"], delivery: "샤브샤브", time: 20, kcal: 320, protein: 31,
+      sauceName: "찍어 먹는 소스",
       ingredients: [
         { name: "샤브샤브용 소고기", amount: "120g" }, { name: "버섯", amount: "100g (두 줌)" }, { name: "배추", amount: "150g (잎 3~4장)" },
         { name: "숙주", amount: "100g (두 줌)", opt: true }, { name: "물", amount: "600ml (종이컵 3컵 넉넉히)" }, { name: "국간장", amount: "1큰술" },
-        { name: "다시마", amount: "손바닥만 한 것 1장 (없으면 빼요)" }, { name: "찍어 먹는 간장", amount: "1큰술" }, { name: "식초", amount: "1큰술" },
+        { name: "다시마", amount: "손바닥만 한 것 1장 (없으면 빼요)" }, { name: "찍어 먹는 간장", amount: "1큰술", sauce: true }, { name: "식초", amount: "1큰술", sauce: true },
       ],
       steps: [
         "냄비에 물과 다시마를 넣고 끓여요. 끓기 시작하면 다시마를 건지고 국간장을 넣어요.",
@@ -1546,10 +1584,11 @@
     },
     {
       id: "cabbage-pork-steam", name: "양배추 돼지고기 찜", tags: ["cabbage", "meat"], kind: "steam", meals: ["dinner", "healthy", "camping"], time: 20, kcal: 290, protein: 24,
+      sauceName: "찍어 먹는 소스",
       ingredients: [
         { name: "양배추", amount: "200g (큰 잎 4~5장)" }, { name: "얇게 썬 돼지고기", amount: "100g (앞다리·샤브샤브용)" }, { name: "숙주", amount: "100g (두 줌)", opt: true },
         { name: "물", amount: "3큰술" }, { name: "소금", amount: "한 꼬집" }, { name: "후추", amount: "조금" },
-        { name: "간장", amount: "1큰술" }, { name: "식초", amount: "1큰술" }, { name: "참기름", amount: "1/2작은술" },
+        { name: "간장", amount: "1큰술", sauce: true }, { name: "식초", amount: "1큰술", sauce: true }, { name: "참기름", amount: "1/2작은술", sauce: true },
       ],
       steps: [
         "양배추를 큼직하게 썰어 넓은 팬이나 냄비에 깔아요.",
@@ -1563,10 +1602,11 @@
     },
     {
       id: "tofu-mushroom-hotpot", name: "두부 버섯 전골", tags: ["tofu", "mushroom"], kind: "soup", meals: ["dinner", "healthy", "camping"], delivery: "버섯전골", time: 20, kcal: 180, protein: 18,
+      sauceName: "양념",
       ingredients: [
         { name: "두부", amount: "150g (반 모)" }, { name: "버섯", amount: "100g (두 줌)" }, { name: "배추", amount: "100g (잎 2~3장)" },
-        { name: "대파", amount: "조금", opt: true }, { name: "물", amount: "500ml (종이컵 3컵 조금 안 되게)" }, { name: "국간장", amount: "1큰술" },
-        { name: "다진 마늘", amount: "1/2작은술" }, { name: "고춧가루", amount: "1작은술 (빼도 돼요)" },
+        { name: "대파", amount: "조금", opt: true }, { name: "물", amount: "500ml (종이컵 3컵 조금 안 되게)" }, { name: "국간장", amount: "1큰술", sauce: true },
+        { name: "다진 마늘", amount: "1/2작은술", sauce: true }, { name: "고춧가루", amount: "1작은술 (빼도 돼요)", sauce: true },
       ],
       steps: [
         "두부는 도톰하게, 배추와 버섯은 한입 크기로 썰어요.",
@@ -1579,9 +1619,10 @@
     },
     {
       id: "mushroom-egg-rice", name: "버섯 계란 덮밥", tags: ["mushroom", "egg"], kind: "bowl", meals: ["lunch", "healthy"], time: 15, kcal: 370, protein: 19,
+      sauceName: "양념장",
       ingredients: [
         { name: "버섯", amount: "100g (두 줌)" }, { name: "계란", amount: "2개" }, { name: "밥", amount: "반 공기" },
-        { name: "양파", amount: "1/4개" }, { name: "간장", amount: "1큰술" }, { name: "올리고당", amount: "1작은술" }, { name: "물", amount: "4큰술" },
+        { name: "양파", amount: "1/4개" }, { name: "간장", amount: "1큰술", sauce: true }, { name: "올리고당", amount: "1작은술", sauce: true }, { name: "물", amount: "4큰술", sauce: true },
       ],
       steps: [
         "버섯은 찢거나 썰고, 양파는 채 썰어요. 계란은 가볍게 풀어요.",
@@ -1609,10 +1650,11 @@
     },
     {
       id: "chicken-cabbage-steam", name: "닭가슴살 양배추 찜", tags: ["meat", "cabbage"], kind: "steam", meals: ["lunch", "dinner", "healthy"], time: 15, kcal: 200, protein: 30,
+      sauceName: "소스",
       ingredients: [
         { name: "닭가슴살", amount: "120g (생것 1쪽)" }, { name: "양배추", amount: "100g (한 줌 넉넉히)" }, { name: "버섯", amount: "50g (한 줌)", opt: true },
         { name: "물", amount: "2큰술" }, { name: "소금", amount: "한 꼬집" }, { name: "후추", amount: "조금" },
-        { name: "간장", amount: "1큰술" }, { name: "식초", amount: "1큰술" }, { name: "참기름", amount: "1/2작은술" },
+        { name: "간장", amount: "1큰술", sauce: true }, { name: "식초", amount: "1큰술", sauce: true }, { name: "참기름", amount: "1/2작은술", sauce: true },
       ],
       steps: [
         "닭가슴살을 0.5cm 두께로 얇게 저며 소금, 후추를 뿌려요.",
@@ -1626,10 +1668,11 @@
     },
     {
       id: "chicken-cucumber-salad", name: "닭가슴살 오이 냉채", tags: ["meat"], kind: "fresh", meals: ["lunch", "healthy"], time: 10, kcal: 180, protein: 24,
+      sauceName: "양념장",
       ingredients: [
         { name: "익힌 닭가슴살", amount: "100g (1팩)" }, { name: "오이", amount: "1/2개" }, { name: "양파", amount: "1/4개", opt: true },
-        { name: "간장", amount: "1큰술" }, { name: "식초", amount: "1큰술" }, { name: "설탕", amount: "1/2작은술" },
-        { name: "다진 마늘", amount: "조금" }, { name: "참기름", amount: "1/2작은술" },
+        { name: "간장", amount: "1큰술", sauce: true }, { name: "식초", amount: "1큰술", sauce: true }, { name: "설탕", amount: "1/2작은술", sauce: true },
+        { name: "다진 마늘", amount: "조금", sauce: true }, { name: "참기름", amount: "1/2작은술", sauce: true },
       ],
       steps: [
         "닭가슴살은 결대로 찢고, 오이는 채 썰어요.",
@@ -1642,10 +1685,11 @@
     },
     {
       id: "soft-tofu-stew", name: "순두부찌개", tags: ["tofu", "egg"], kind: "soup", meals: ["dinner", "healthy", "camping"], delivery: "순두부찌개", time: 15, kcal: 330, protein: 24,
+      sauceName: "양념",
       ingredients: [
         { name: "순두부", amount: "1봉 (350g)" }, { name: "계란", amount: "1개" }, { name: "양파", amount: "1/4개" },
-        { name: "대파", amount: "조금", opt: true }, { name: "고춧가루", amount: "1큰술" }, { name: "간장", amount: "1큰술" },
-        { name: "참기름", amount: "1작은술" }, { name: "다진 마늘", amount: "1/2작은술" }, { name: "물", amount: "200ml (종이컵 1컵 넉넉히)" },
+        { name: "대파", amount: "조금", opt: true }, { name: "고춧가루", amount: "1큰술", sauce: true }, { name: "간장", amount: "1큰술", sauce: true },
+        { name: "참기름", amount: "1작은술", sauce: true }, { name: "다진 마늘", amount: "1/2작은술", sauce: true }, { name: "물", amount: "200ml (종이컵 1컵 넉넉히)" },
       ],
       steps: [
         "양파를 잘게 썰어요.",
@@ -1659,9 +1703,10 @@
     },
     {
       id: "beef-sprouts-stirfry", name: "소고기 숙주 볶음", tags: ["meat"], kind: "stirfry", meals: ["lunch", "dinner", "healthy", "camping"], time: 10, kcal: 270, protein: 25,
+      sauceName: "양념",
       ingredients: [
         { name: "얇게 썬 소고기", amount: "100g (샤브샤브·불고기용)" }, { name: "숙주", amount: "200g (한 봉지 가까이)" }, { name: "대파", amount: "조금", opt: true },
-        { name: "간장", amount: "1큰술" }, { name: "식용유", amount: "1작은술" }, { name: "다진 마늘", amount: "1/2작은술" }, { name: "후추", amount: "조금" },
+        { name: "간장", amount: "1큰술", sauce: true }, { name: "식용유", amount: "1작은술" }, { name: "다진 마늘", amount: "1/2작은술", sauce: true }, { name: "후추", amount: "조금", sauce: true },
       ],
       steps: [
         "숙주를 씻어 물기를 털어요.",
@@ -1691,10 +1736,11 @@
     // ───────── 캠핑요리 ─────────
     {
       id: "millefeuille-nabe", name: "밀푀유나베", tags: ["meat"], kind: "soup", meals: ["camping", "dinner", "healthy"], delivery: "밀푀유나베", time: 25, kcal: 300, protein: 29,
+      sauceName: "찍어 먹는 소스",
       ingredients: [
         { name: "샤브샤브용 소고기", amount: "120g" }, { name: "배추", amount: "200g (잎 5~6장)" }, { name: "깻잎", amount: "10장" },
         { name: "버섯", amount: "50g (한 줌)", opt: true }, { name: "물", amount: "400ml (종이컵 2컵 넉넉히)" }, { name: "국간장", amount: "1큰술" },
-        { name: "찍어 먹는 간장", amount: "1큰술" }, { name: "식초", amount: "1큰술" },
+        { name: "찍어 먹는 간장", amount: "1큰술", sauce: true }, { name: "식초", amount: "1큰술", sauce: true },
       ],
       steps: [
         "배추 한 장 위에 깻잎, 소고기를 차례로 올려요. 이것을 3~4번 겹쳐 쌓아요.",
@@ -1738,9 +1784,10 @@
     },
     {
       id: "sausage-veggie-stirfry", name: "소시지 채소 볶음", tags: ["meat"], kind: "stirfry", meals: ["camping", "lunch"], time: 15, kcal: 430, protein: 14,
+      sauceName: "소스",
       ingredients: [
         { name: "비엔나 소시지", amount: "100g (10~12개)" }, { name: "양파", amount: "1/2개" }, { name: "파프리카", amount: "1/2개" },
-        { name: "케첩", amount: "2큰술" }, { name: "간장", amount: "1작은술" }, { name: "올리고당", amount: "1작은술" }, { name: "식용유", amount: "1작은술" },
+        { name: "케첩", amount: "2큰술", sauce: true }, { name: "간장", amount: "1작은술", sauce: true }, { name: "올리고당", amount: "1작은술", sauce: true }, { name: "식용유", amount: "1작은술" },
       ],
       steps: [
         "소시지에 칼집을 2~3번 넣고, 양파와 파프리카는 한입 크기로 썰어요.",
@@ -1753,10 +1800,11 @@
     },
     {
       id: "tuna-kimchi-stew", name: "참치 김치찌개", tags: ["kimchi", "seafood", "tofu"], kind: "soup", meals: ["camping", "dinner"], delivery: "김치찌개", time: 20, kcal: 280, protein: 30,
+      sauceName: "양념",
       ingredients: [
         { name: "김치", amount: "150g (한 컵 조금 안 되게)" }, { name: "참치캔", amount: "작은 것 1개 (100g)" }, { name: "두부", amount: "100g (1/3모)" },
-        { name: "양파", amount: "1/4개" }, { name: "대파", amount: "조금", opt: true }, { name: "고춧가루", amount: "1작은술" },
-        { name: "설탕", amount: "1/2작은술" }, { name: "물", amount: "300ml (종이컵 1컵 반 넉넉히)" },
+        { name: "양파", amount: "1/4개" }, { name: "대파", amount: "조금", opt: true }, { name: "고춧가루", amount: "1작은술", sauce: true },
+        { name: "설탕", amount: "1/2작은술", sauce: true }, { name: "물", amount: "300ml (종이컵 1컵 반 넉넉히)" },
       ],
       steps: [
         "김치와 양파는 한입 크기로, 두부는 도톰하게 썰어요.",
