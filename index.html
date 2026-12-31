@@ -42,6 +42,7 @@ h3 { font-family: var(--title); font-weight: 400; font-size: 21px; margin: 26px 
 
 .two { display: flex; gap: 10px; margin-top: 24px; }
 .two .btn { font-size: 17px; }
+a.btn { text-decoration: none; color: inherit; }
 .pagebar { padding: 0 0 4px; }
 
 /* menu cards */
@@ -271,7 +272,8 @@ function renderDetail() {
   h += '<div class="eyebrow" style="margin-top:14px">' + esc([r.mine ? "내 레시피" : nameOf(DATA.KINDS, r.kind)].concat(r.tags.map((t) => nameOf(DATA.INGREDIENTS, t))).join(" · ")) + '</div><h2 style="margin-top:2px">' + esc(r.name) + "</h2>";
   if (r.mine) h += r.time ? '<p class="sub">조리 시간 ' + r.time + "분</p>" : "";
   else h += '<div class="stats"><div class="stat">조리 시간<b>' + r.time + '<small>분</small></b></div><div class="stat">칼로리<b><small>약 </small>' + r.kcal + '</b></div><div class="stat">단백질<b><small>약 </small>' + r.protein + "<small>g</small></b></div></div>";
-  if (!r.mine) h += '<p class="note">1인분 기준이에요. 칼로리·단백질은 재료 양으로 어림한 추정치이고 공식 수치가 아니에요.</p>';
+  if (!r.mine) h += '<p class="note">' + (r.serves > 1 ? "재료는 약 " + r.serves + "인분이에요. 칼로리·단백질은 1인분으로" : "1인분 기준이에요. 칼로리·단백질은") + ' 재료 양으로 어림한 추정치이고 공식 수치가 아니에요.</p>';
+  if (r.video) h += '<a class="btn ghost" style="margin:14px 0 24px" href="https://www.youtube.com/watch?v=' + esc(r.video) + '" target="_blank" rel="noopener">' + esc(r.by ? r.by + " 유튜브 영상 보기" : "유튜브 영상 보기") + "</a>";
   if (r.ingredients.length) h += '<div class="h3row"><h3 style="margin-top:8px">재료</h3><span>' + done + " / " + r.ingredients.length + '</span></div><div class="ings">' + r.ingredients.map((g, i) =>
     '<button class="ingrow' + (ck[i] ? " done" : "") + '" data-check="' + i + '"><span class="box"></span><span class="nm">' + esc(g.name) + (g.amount ? "<small>" + esc(g.amount) + "</small>" : "") + "</span>" + tag(g) + "</button>").join("") + "</div>";
   if (r.steps.length) h += '<h3>만드는 순서</h3><ol class="steps">' + r.steps.map((s, i) => "<li><i>" + (i + 1) + "</i><span>" + esc(s) + "</span></li>").join("") + "</ol>";
@@ -305,7 +307,7 @@ function viewMine() {
 let F = null; // the recipe being written: { id, photo, meals, was }
 const formText = () => JSON.stringify([F.photo, F.meals, ...["name", "time", "ings", "steps", "tip"].map((k) => $("f-" + k).value)]);
 function openForm(r, copy) {
-  F = { id: r && !copy ? r.id : null, photo: r ? (r.mine ? r.photo : hasPhoto(r) ? "photos/" + r.id + ".jpg" : "") : "", meals: r ? r.meals.slice() : page.startsWith("meal:") ? [page.slice(5)] : [] };
+  F = { id: r && !copy ? r.id : null, video: r ? r.video : "", by: r ? r.by : "", photo: r ? (r.mine ? r.photo : hasPhoto(r) ? "photos/" + r.id + ".jpg" : "") : "", meals: r ? r.meals.slice() : page.startsWith("meal:") ? [page.slice(5)] : [] };
   const v = (x) => esc(x || "");
   $("edit-in").innerHTML = '<div class="bar"><button class="back" data-closeform>‹ 취소</button></div><h2>' + (F.id ? "레시피 수정" : "레시피 추가") + "</h2>" +
     '<div class="fphoto" id="f-photo"></div><input type="file" id="f-file" accept="image/*" hidden>' +
@@ -344,7 +346,7 @@ async function saveForm() {
   if (!F.meals.length) return miss("어느 칸에 넣을지 하나 이상 골라 주세요.");
   const old = F.id && byId(F.id);
   const r = MENU.cleanMine({ id: F.id || "my-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: val("name"), meals: DATA.MEALS.map((m) => m.id).filter((m) => F.meals.includes(m)), time: val("time"),
-    ingredients: MENU.lines(val("ings")).map(MENU.parseIng), steps: MENU.stepsOf(val("steps")), tip: val("tip"), photo: F.photo, at: old ? old.at : Date.now() }, DATA);
+    ingredients: MENU.lines(val("ings")).map(MENU.parseIng), steps: MENU.stepsOf(val("steps")), tip: val("tip"), photo: F.photo, video: F.video, by: F.by, at: old ? old.at : Date.now() }, DATA);
   if (!r.ingredients.length && !r.steps.length) return miss("재료나 만드는 순서를 적어 주세요.", "ings");
   try { await STORE.put([r]); } catch (e) { return toast("저장하지 못했어요. 폰 저장 공간을 확인해 주세요."); }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

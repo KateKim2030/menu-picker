@@ -4,7 +4,7 @@
 // 아래 RECIPES 목록에 한 덩어리를 복사해 붙이고 내용을 바꾼다.
 //   id          : 영어 소문자·숫자·줄표만, 다른 요리와 겹치면 안 됨
 //   name        : 요리 이름
-//   tags        : 들어가는 주재료. 첫 번째가 대표 재료. (INGREDIENTS 의 id 중에서)
+//   tags        : 들어가는 주재료. 첫 번째가 대표 재료. (INGREDIENTS 의 id 중에서. 채소뿐이면 [])
 //   kind        : 종류. (KINDS 의 id 중에서: steam 찜 / soup 국물 / stirfry 볶음 / bowl 한 그릇 / fresh 샐러드·무침 / pan 구이·전)
 //   meals       : 홈 화면의 어느 칸에 나올지. 여러 개 가능. 첫 번째로 적은 칸에서는 목록 위쪽에 나온다.
 //                 (MEALS 의 id 중에서: breakfast 아침 / lunch 점심 / dinner 저녁 / healthy 건강식 / camping 캠핑요리)
@@ -15,6 +15,8 @@
 //                 재료 이름이 PANTRY(우리 집 재료)에 있으면 "있음/없음"을 따지고, 없으면 양념으로 본다.
 //   steps       : 만드는 순서, 한 문장씩
 //   tip         : 한 줄 도움말 (없어도 됨)
+//   serves      : 재료가 몇 인분인지 (없으면 1인분). kcal/protein 은 그래도 1인분 값
+//   video / by  : 참고한 유튜브 영상 주소의 v= 뒤 11글자 / 만든 사람. 레시피에 영상 버튼이 생긴다
 //   art         : 그림. dish = pan(팬) / plate(접시) / bowl(그릇)
 //                 bowl 은 base = rice(밥) / broth(국물) / custard(계란찜) / salad / porridge(죽), steam: true 면 김
 //                 on  = 위에 흩어 놓을 재료 그림, big = 가운데 크게 놓을 그림 (이름은 art.js 참고)
@@ -89,6 +91,7 @@
     { id: "fishcake", name: "어묵", group: "단백질", names: ["어묵"] },
     { id: "tuna", name: "참치캔", group: "단백질", names: ["참치캔"] },
     { id: "porkbelly", name: "삼겹살", group: "단백질", names: ["삼겹살"] },
+    { id: "porkjowl", name: "항정살", group: "단백질", names: ["항정살"] },
     { id: "porkloin", name: "돼지 등심", group: "단백질", names: ["돼지 등심"] },
     { id: "groundpork", name: "다진 돼지고기", group: "단백질", names: ["다진 돼지고기"] },
     { id: "chickenthigh", name: "닭다리살", group: "단백질", names: ["닭다리살"] },
@@ -132,6 +135,147 @@
   ];
 
   const RECIPES = [
+    // ── 성시경 유튜브 "[성시경 레시피]" 영상을 보고 새로 쓴 것 8개. 영상에서 말하지 않은 양은 지어내지 않고 "적당히"로 둔다.
+    {
+      id: "potato-pork-jjageuli", name: "감자 목살 짜글이", tags: ["meat"], kind: "soup", meals: ["dinner", "camping"], video: "yjsTAAnBZqs", by: "성시경", serves: 3, delivery: "짜글이", time: 40, kcal: 600, protein: 38,
+      ingredients: [
+        { name: "돼지 목살", amount: "600g (덩어리)" }, { name: "감자", amount: "적당히" }, { name: "양파", amount: "큰 것 1개" }, { name: "대파", amount: "적당히" },
+        { name: "간장", amount: "2숟갈 (볶을 때 조금 더)" }, { name: "고추장", amount: "3~4숟갈" }, { name: "다진 마늘", amount: "2숟갈" }, { name: "고춧가루", amount: "2숟갈" }, { name: "청양 고춧가루", amount: "2숟갈" },
+        { name: "설탕", amount: "1숟갈" }, { name: "매실청", amount: "2숟갈" }, { name: "액젓", amount: "조금" }, { name: "맛술", amount: "조금" }, { name: "후추", amount: "조금" }, { name: "육수", amount: "적당히 (멸치·다시마·채소 아무거나)" },
+      ],
+      steps: [
+        "목살과 껍질 벗긴 감자는 큼직하게 썰고, 대파와 양파도 썰어요.",
+        "간장, 고추장, 마늘, 고춧가루 두 가지, 설탕, 매실청, 액젓, 후추를 섞어 양념장을 만들어요.",
+        "냄비에 기름과 대파 일부를 넣고 볶아 파 향을 내요.",
+        "목살을 넣어 볶다가 간장과 맛술을 조금씩 넣어 밑간해요.",
+        "감자와 양념장을 넣고 섞은 뒤 육수를 부어요.",
+        "양파를 절반쯤 넣고 15분 끓여요. 고기와 감자가 속까지 익었는지 확인해요.",
+        "남은 양파와 대파를 넣고 후추를 뿌려 마무리해요.",
+      ],
+      tip: "양파를 두 번에 나눠 넣으면 국물은 달고, 나중에 넣은 양파는 아삭해요. 매운 게 싫으면 청양 고춧가루를 줄이세요.",
+      art: { dish: "bowl", pot: true, base: "broth", color: "#e58a68", steam: true, on: ["pork", "potato", "scallion", "potato"] },
+    },
+    {
+      id: "steamed-beef-veg", name: "고기야채찜", tags: ["meat", "mushroom"], kind: "steam", meals: ["dinner", "healthy"], video: "UcWhB9yDhWc", by: "성시경", serves: 2, time: 25, kcal: 380, protein: 28,
+      ingredients: [
+        { name: "얇게 썬 소고기", amount: "적당히 (차돌박이 등)" }, { name: "숙주", amount: "적당히 (바닥에 깔 만큼)" }, { name: "배추", amount: "적당히 (알배기)" }, { name: "버섯", amount: "적당히 (표고)" }, { name: "대파", amount: "적당히" },
+        { name: "청주", amount: "넉넉히 (화이트 와인도 돼요)" }, { name: "후추", amount: "조금" },
+        { name: "간장", amount: "소스용 1만큼" }, { name: "물", amount: "간장과 같은 양" }, { name: "설탕", amount: "간장보다 훨씬 적게" }, { name: "매실청", amount: "조금" }, { name: "레몬", amount: "조금" }, { name: "청양고추", amount: "조금" }, { name: "연겨자", amount: "조금" },
+      ],
+      steps: [
+        "찜기 아래 냄비에 물을 끓여요.",
+        "찜기에 숙주를 깔고 배추, 버섯, 대파, 소고기를 올려요.",
+        "후추를 뿌리고 청주를 두른 뒤 뚜껑을 덮어요.",
+        "김이 오르고 나서 7~10분 쪄요. 고기가 다 익었는지 확인해요.",
+        "간장과 물을 같은 양으로 섞고 설탕, 매실청, 레몬, 얇게 썬 청양고추를 넣어 소스를 만들어요.",
+        "고기에 채소를 싸서 소스와 연겨자를 곁들여 먹어요.",
+      ],
+      tip: "고기가 기름질수록 연겨자가 잘 어울려요. 소금은 안 넣어도 소스로 간이 맞아요.",
+      art: { dish: "plate", on: ["beef", "napa", "sprouts", "mushroom", "scallion"] },
+    },
+    {
+      id: "garlic-butter-shrimp-rice", name: "갈릭버터 새우덮밥", tags: ["seafood", "rice"], kind: "bowl", meals: ["lunch", "camping"], video: "I_5pEL90xhA", by: "성시경", serves: 1, delivery: "새우덮밥", time: 20, kcal: 620, protein: 28,
+      ingredients: [
+        { name: "새우", amount: "적당히" }, { name: "밥", amount: "1공기" }, { name: "통마늘", amount: "넉넉히" }, { name: "버터", amount: "넉넉히 (마지막에 조금 더)" }, { name: "올리브유", amount: "조금" },
+        { name: "소주", amount: "새우가 잠길 만큼 (청주도 돼요)" }, { name: "소금", amount: "조금" }, { name: "후추", amount: "조금" }, { name: "액젓", amount: "조금", opt: true }, { name: "파프리카 가루", amount: "조금", opt: true }, { name: "바질", amount: "조금", opt: true },
+      ],
+      steps: [
+        "새우를 소주나 청주에 잠깐 담가 비린내를 빼고, 술은 버려요.",
+        "마늘은 씹힐 정도로 굵게 다져요.",
+        "팬에 올리브유, 버터, 마늘을 넣고 중약불에서 타지 않게 볶아 향을 내요.",
+        "마늘이 반쯤 익으면 새우를 넣고 소금, 후추로 간해요.",
+        "새우가 속까지 익으면 액젓이나 파프리카 가루를 취향대로 넣어요.",
+        "불을 끄기 전에 버터를 조금 더 넣어 녹이고, 소스까지 밥 위에 얹어요.",
+      ],
+      tip: "센 불에서는 마늘이 금방 타요. 빵과 먹을 때는 올리브유를 넉넉히 넣어 찍어 먹으면 좋아요.",
+      art: { dish: "bowl", base: "rice", on: ["shrimp", "garlic", "shrimp", "scallion"] },
+    },
+    {
+      id: "spicy-braised-tofu", name: "두부 조림", tags: ["tofu", "meat", "egg"], kind: "steam", meals: ["dinner"], video: "3cbLYPSBjFo", by: "성시경", serves: 2, time: 35, kcal: 500, protein: 27,
+      ingredients: [
+        { name: "두부", amount: "적당히" }, { name: "삼겹살", amount: "적당히 (얇은 것)" }, { name: "대파", amount: "넉넉히" }, { name: "양파", amount: "1/2개" }, { name: "계란", amount: "먹고 싶은 만큼", opt: true }, { name: "청양고추", amount: "적당히" },
+        { name: "간장", amount: "4숟갈쯤" }, { name: "고춧가루", amount: "4숟갈쯤 (간장과 같은 양)" }, { name: "다진 마늘", amount: "1숟갈" }, { name: "설탕", amount: "조금" }, { name: "액젓", amount: "조금" }, { name: "후추", amount: "조금" }, { name: "소금", amount: "조금 (두부 물기 뺄 때)" }, { name: "멸치다시마 육수", amount: "조금" },
+      ],
+      steps: [
+        "키친타월에 소금을 뿌리고 먹기 좋게 썬 두부를 올린 뒤, 위에도 소금을 뿌려 물기를 빼요.",
+        "대파, 양파, 청양고추를 잘게 썰어 간장, 고춧가루, 마늘, 설탕, 액젓, 후추와 버무려요.",
+        "팬에 삼겹살을 반 넘게 익을 때까지 굽고 덜어 둬요.",
+        "같은 팬에 두부를 앞뒤로 노릇하게 구워 덜어 둬요.",
+        "양념한 채소를 팬에 깔고 두부와 삼겹살을 올린 뒤, 남은 양념으로 덮어요.",
+        "육수를 조금 붓고 뚜껑을 덮어 중불에서 5분쯤 익혀요. 삼겹살이 다 익었는지 확인해요.",
+        "계란을 깨 넣고 뚜껑을 덮어 원하는 만큼 익혀요.",
+      ],
+      tip: "채소를 맨 아래에 깔면 물이 나와서 두부와 고기가 눌어붙지 않아요.",
+      art: { dish: "pan", on: ["tofu", "belly", "scallion", "tofu", "pepper"] },
+    },
+    {
+      id: "zucchini-potato-jeon", name: "애호박 감자전", tags: [], kind: "pan", meals: ["lunch", "dinner"], video: "7HuEUyDKlOo", by: "성시경", serves: 2, time: 25, kcal: 260, protein: 5,
+      ingredients: [
+        { name: "애호박", amount: "적당히 (가장 많이)" }, { name: "양파", amount: "1/2개" }, { name: "감자", amount: "적당히 (애호박·양파보다 적게)" }, { name: "청양고추", amount: "2개쯤" },
+        { name: "부침가루", amount: "2숟갈쯤" }, { name: "감자전분", amount: "1숟갈쯤" }, { name: "소금", amount: "한 꼬집" }, { name: "식용유", amount: "넉넉히" },
+      ],
+      steps: [
+        "애호박, 양파, 감자는 가늘게 채 썰고 청양고추는 잘게 썰어요. 채칼을 쓰면 빨라요.",
+        "소금 한 꼬집을 넣어 섞고, 채소에서 물이 나올 때까지 몇 분 둬요.",
+        "부침가루와 전분을 넣고 그 물로 가볍게 버무려요. 물은 따로 안 넣어도 돼요.",
+        "팬에 기름을 넉넉히 두르고 반죽을 얇게 펴요.",
+        "팬을 흔들었을 때 전이 스르륵 움직이면 뒤집어요.",
+        "뒷면도 노릇해질 때까지 부쳐요.",
+      ],
+      tip: "가루는 채소가 겨우 붙을 만큼만 넣어야 폭신하고 채소 단맛이 나요.",
+      art: { dish: "plate", big: "jeon", on: ["zucchini", "potato"] },
+    },
+    {
+      id: "gentle-suyuk", name: "수육", tags: ["meat", "kimchi"], kind: "steam", meals: ["dinner"], video: "Zh92ofOGAqY", by: "성시경", serves: 3, delivery: "보쌈", time: 80, kcal: 580, protein: 32,
+      ingredients: [
+        { name: "삼겹살", amount: "적당히 (수육용 덩어리)" }, { name: "물", amount: "고기가 잠길 만큼" }, { name: "소금", amount: "크게 2숟갈 (바닷물보다 조금 덜 짜게)" }, { name: "설탕", amount: "1숟갈" }, { name: "미원", amount: "조금 넉넉히" }, { name: "통후추", amount: "조금" },
+        { name: "김치", amount: "적당히 (곁들임)" }, { name: "연겨자", amount: "조금" }, { name: "식초", amount: "조금 (김치가 시면 빼기)", opt: true },
+      ],
+      steps: [
+        "냄비에 물을 붓고 소금, 설탕, 미원, 통후추를 넣어 끓여요.",
+        "물이 끓으면 고기를 넣어요.",
+        "팔팔 끓이지 말고 보글보글할 정도로 불을 줄여 1시간 삶아요.",
+        "불을 끄고 그대로 10분 둬요. 가장 두꺼운 곳까지 익었는지 확인해요.",
+        "김치를 잘게 썰어 고기 삶은 국물 조금, 연겨자, 식초와 섞어요.",
+        "고기를 원하는 두께로 썰어 김치와 함께 먹어요.",
+      ],
+      tip: "기름이 어느 정도 있는 부위가 더 부드러워요. 남은 국물은 짜니까 물을 섞어 라면이나 찌개에 쓰세요.",
+      art: { dish: "plate", on: ["belly", "belly", "kimchi", "belly", "belly"] },
+    },
+    {
+      id: "pork-jowl-rice", name: "항정살 덮밥", tags: ["meat", "rice", "egg", "cabbage"], kind: "bowl", meals: ["lunch", "dinner"], video: "lMSjisuPbm4", by: "성시경", serves: 1, delivery: "항정살 덮밥", time: 25, kcal: 950, protein: 38,
+      ingredients: [
+        { name: "항정살", amount: "적당히" }, { name: "밥", amount: "1공기" }, { name: "계란", amount: "2개" }, { name: "양배추", amount: "적당히" }, { name: "대파", amount: "적당히 (파채)" },
+        { name: "간장", amount: "1만큼" }, { name: "맛술", amount: "간장과 같은 양" }, { name: "청주", amount: "간장과 같은 양" }, { name: "설탕", amount: "간장과 같은 양" }, { name: "다진 마늘", amount: "조금" }, { name: "참기름", amount: "조금" }, { name: "소금", amount: "조금" }, { name: "후추", amount: "조금" },
+      ],
+      steps: [
+        "계란은 노른자를 살려 프라이하고, 그릇에 밥과 파채를 담아요.",
+        "계란을 부친 팬에 양배추를 소금, 후추로 살짝 볶아 밥에 올려요.",
+        "간장, 맛술, 청주, 설탕을 같은 양으로 섞고 마늘을 넣어 소스를 만들어요.",
+        "항정살을 한입 크기로 썰어 기름 없이 팬에 펴고, 한 면이 노릇해지면 뒤집어요.",
+        "고기가 다 익으면 소스를 붓고 바글바글 졸여요.",
+        "참기름을 조금 넣고 밥 위에 고기와 계란을 얹어요.",
+      ],
+      tip: "자주 뒤집지 말고 한 면을 튀기듯 구워야 맛있어요. 고기를 노른자에 찍어 먹어 보세요.",
+      art: { dish: "bowl", base: "rice", big: "friedegg", on: ["pork", "cabbage", "pork", "scallion"] },
+    },
+    {
+      id: "doenjang-sulbap", name: "된장술밥", tags: ["rice", "meat"], kind: "soup", meals: ["dinner", "camping"], video: "7XBC7gJHEA0", by: "성시경", serves: 2, time: 25, kcal: 480, protein: 24,
+      ingredients: [
+        { name: "밥", amount: "1공기 (즉석밥도 돼요)" }, { name: "얇게 썬 소고기", amount: "적당히 (차돌박이)" }, { name: "애호박", amount: "적당히" }, { name: "양파", amount: "적당히" }, { name: "대파", amount: "적당히" },
+        { name: "된장", amount: "3숟갈" }, { name: "쌈장", amount: "1숟갈" }, { name: "고추장", amount: "1숟갈보다 적게" }, { name: "고춧가루", amount: "1숟갈" }, { name: "코인 육수", amount: "1개" }, { name: "참치액", amount: "조금 (액젓도 돼요)" }, { name: "다진 마늘", amount: "조금", opt: true }, { name: "물", amount: "적당히" },
+      ],
+      steps: [
+        "애호박과 양파는 비슷한 크기로 썰고 대파도 썰어요.",
+        "냄비에 기름과 대파를 볶아 향을 내고 소고기를 넣어 볶아요.",
+        "된장, 쌈장, 고추장을 넣고 섞은 뒤 물을 붓고 바닥에 눌은 것을 긁어 풀어요.",
+        "코인 육수, 양파, 애호박, 마늘, 참치액, 고춧가루를 넣고 채소가 익게 5분쯤 끓여요.",
+        "맛을 보고 싱거우면 참치액을 조금 더 넣어요.",
+        "밥을 넣고 풀어서 걸쭉해질 때까지 끓여요.",
+      ],
+      tip: "채소와 고기에서도 간이 나오니 한 번 끓은 다음에 간을 보세요. 냉장고에 남은 채소를 넣기 좋아요.",
+      art: { dish: "bowl", pot: true, base: "broth", color: "#d9ab74", steam: true, on: ["beef", "zucchini", "scallion", "crumb"] },
+    },
     // ───────── 찌개·국·탕 ─────────
     {
       id: "pork-kimchi-stew", name: "돼지고기 김치찌개", tags: ["kimchi", "meat", "tofu"], kind: "soup", meals: ["dinner", "lunch", "camping"], delivery: "김치찌개", time: 25, kcal: 380, protein: 26,

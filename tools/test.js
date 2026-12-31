@@ -119,6 +119,14 @@ test("내 레시피: 이상한 값은 거르고, 찜은 지워지지 않는다",
   ["javascript:alert(1)", 'data:image/png;base64,A" onerror="x', "https://a.b/c.jpg"].forEach((p) => assert.strictEqual(M.cleanMine(Object.assign({}, good, { photo: p }), D).photo, ""));
   assert.deepStrictEqual(M.clean({ favs: ["my-a1", "gone", "egg-soup"], have: [] }, D).favs, ["my-a1", "egg-soup"]);
 });
+test("영상을 보고 쓴 요리: 영상 주소·만든 사람·인분이 맞고, 고쳐 저장해도 영상이 남는다", () => {
+  const v = R.filter((r) => r.video);
+  assert(v.length >= 8); assert.strictEqual(new Set(v.map((r) => r.video)).size, v.length);
+  v.forEach((r) => { assert(/^[\w-]{11}$/.test(r.video) && r.by, r.id); assert(r.serves >= 1 && r.serves <= 6, r.id); });
+  const c = M.cleanMine(Object.assign({}, v[0], { id: "my-1" }), D);
+  assert.deepStrictEqual([c.video, c.by], [v[0].video, v[0].by]);
+  assert.strictEqual(M.cleanMine({ id: "my-1", name: "x", video: '"><script>' }, D).video, "");
+});
 test("지금 끼니", () => {
   assert.deepStrictEqual([7, 12, 19].map(M.mealNow), ["breakfast", "lunch", "dinner"]);
 });

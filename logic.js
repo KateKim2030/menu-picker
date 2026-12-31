@@ -16,7 +16,7 @@
       else if (seen[r.id]) bad("id 겹침 " + r.id);
       seen[r.id] = true;
       if (!r.name || !String(r.name).trim()) bad("이름 없음");
-      if (!Array.isArray(r.tags) || !r.tags.length) bad("tags 없음");
+      if (!Array.isArray(r.tags)) bad("tags 없음");
       else r.tags.forEach((t) => { if (tagIds.indexOf(t) < 0) bad("모르는 주재료 " + t); });
       if (kindIds.indexOf(r.kind) < 0) bad("모르는 종류 " + r.kind);
       if (!Array.isArray(r.meals) || !r.meals.length) bad("meals 없음 (홈 화면 어느 칸에도 안 나옴)");
@@ -75,6 +75,7 @@
   }
 
   // ---------- the user's own recipes ----------
+  const VIDEO = /^[\w-]{11}$/; // YouTube id
   const MINE_ID = /^my-[a-z0-9]+$/;
   const lines = (text) => String(text || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
   // "김치 150g" -> name + amount. The amount starts at the first word that has a digit or is a loose measure.
@@ -96,7 +97,7 @@
     const ingredients = arr(x.ingredients).map((g) => ({ name: str(g && g.name, 80), amount: str(g && g.amount, 80) })).filter((g) => g.name);
     const time = Math.round(+x.time), photo = typeof x.photo === "string" && /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|photos\/[a-z0-9-]+\.jpg)$/.test(x.photo) ? x.photo : "";
     return { id: x.id, mine: true, name: name, meals: meals, tags: guessTags(ingredients), time: time > 0 && time < 1000 ? time : 0, ingredients: ingredients,
-      steps: arr(x.steps).map((s) => str(s, 1000)).filter(Boolean), tip: str(x.tip, 2000), photo: photo, at: +x.at || 0 };
+      steps: arr(x.steps).map((s) => str(s, 1000)).filter(Boolean), tip: str(x.tip, 2000), photo: photo, video: VIDEO.test(x.video) ? x.video : "", by: str(x.by, 30), at: +x.at || 0 };
   }
 
   // ---------- saved state ----------
